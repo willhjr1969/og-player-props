@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OG Player Props</title>
-<meta name="claude:search" content="A black and gold player props app for over/under picks on tonight's NBA, NFL, NHL, college basketball and college football games. Browse real games and players with model lines, projections, probability curves and edges, build a parlay or straight bets on a gold-framed ticket with demo points, and play tickets out. Pulls live ESPN scores when hosted outside Claude has an Update button, and takes a free Odds API key for sportsbook lines. Similar to a premium sportsbook or pick'em app.">
+<meta name="claude:search" content="A black and gold player props app for over/under picks on tonight's NBA, NFL, NHL, college basketball and college football games. Browse real games and players with model lines, projections, probability curves and edges, build a parlay or straight bets on a gold-framed ticket with demo points, open a research panel with game logs, hit rates and a projection breakdown, and play tickets out. Pulls live ESPN scores when hosted outside Claude has an Update button, and takes a free Odds API key for sportsbook lines. Similar to a premium sportsbook or pick'em app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -125,6 +125,60 @@ section.sec{padding:30px 0 4px}
 .pk:disabled{cursor:not-allowed}
 @container (max-width:800px){.r{grid-template-columns:96px 140px minmax(0,1fr);grid-template-areas:"who who who" "ln cv md" "bt bt bt"}}
 @container (max-width:520px){.r{grid-template-columns:minmax(0,1fr) 140px;grid-template-areas:"who who" "ln cv" "md md" "bt bt"}}
+ .av{border:0;background:none;padding:0;border-radius:50%}
+.nm{border:0;background:none;padding:0;font:inherit;font-weight:700;text-align:left;color:var(--ink)}
+.nm:hover{color:var(--g2)}
+.rsb{border:1px solid var(--line2);background:transparent;color:var(--g2);border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;min-height:26px;vertical-align:2px;margin-left:4px}
+.rsb:hover{background:rgba(212,175,55,.12)}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.66);display:none;justify-content:flex-end}
+.ov.open{display:flex}
+.dr{width:min(600px,100%);height:100%;overflow:auto;background:linear-gradient(180deg,#15120c,#0b0a07);border-left:1px solid var(--g3);overscroll-behavior:contain}
+.drh{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.drh .pic{position:relative;height:150px;border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
+.drh .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.drh h2{font-size:clamp(30px,5vw,40px);margin:4px 0 4px;padding-right:44px}
+.drh p{margin:0;color:var(--mute);font-size:13px}
+.cls{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--s2);color:var(--ink);font-size:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line2);background:transparent;border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--gg);color:#1a1405;border-color:transparent}
+.drs{padding:16px 20px;border-bottom:1px solid var(--line)}
+.drs h3{font-size:22px;margin:0 0 10px}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kf div{background:var(--s1);padding:10px 12px}
+.kf b{display:block;font:800 26px/1 "Big Shoulders Display",sans-serif}
+.kf span{font-size:12px;color:var(--mute)}
+.wf{display:grid;gap:8px;font-size:13px}
+.wf .wr{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px;gap:10px;align-items:center}
+.wf .wr span:nth-child(2){text-align:right;font-weight:700}
+.wf .wr span:nth-child(3){text-align:right;color:var(--mute)}
+.wf .tot{border-top:1px solid var(--line2);padding-top:8px;font-weight:800;color:var(--g2)}
+.up{color:var(--g2)}.dn{color:var(--red)}
+.gl10{display:flex;align-items:flex-end;gap:6px;height:140px;position:relative;padding-top:0;border-bottom:1px solid var(--line2)}
+.gl10 .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.gl10 .c i{width:100%;border-radius:4px 4px 0 0;background:var(--gg);min-height:3px}
+.gl10 .c.u i{background:#3a3428;border:1px solid var(--red);border-bottom:0}
+.gl10 .c em{font-style:normal;font-size:12px;font-weight:700;margin-bottom:3px}
+.gl10 .ln2{position:absolute;left:0;right:0;margin-bottom:-1px;border-top:2px dashed var(--ink);opacity:.7;z-index:1}
+.gl10 .ln2 span{position:absolute;right:0;top:-18px;font-size:11px;background:#0b0a07;padding:0 4px}
+.glx{display:flex;gap:6px;margin-top:4px}
+.glx span{flex:1;text-align:center;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden}
+.hr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.hr div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--s1)}
+.hr b{display:block;font:800 22px/1.1 "Big Shoulders Display",sans-serif}
+.hr span{font-size:12px;color:var(--mute)}
+.rng{position:relative;height:56px;margin:8px 0 4px}
+.rng .bar{position:absolute;top:22px;height:12px;border-radius:6px;background:linear-gradient(90deg,#3a3428,#d4af37,#3a3428)}
+.rng .mk{position:absolute;top:12px;width:2px;height:32px;background:var(--ink)}
+.rng .mk span,.rng .q span{position:absolute;top:-14px;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--ink)}
+.rng .q{position:absolute;top:40px;font-size:11px;color:var(--mute)}
+.rng .q span{top:2px;color:var(--mute)}
+.mt{width:100%;border-collapse:collapse;font-size:14px}
+.mt td{padding:7px 0;border-bottom:1px solid var(--line)}
+.mt td:last-child{text-align:right;font-weight:700}
+.drb{position:sticky;bottom:0;background:#0b0a07;border-top:1px solid var(--line2);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mutep{color:var(--mute);font-size:13px;margin:6px 0 0}
+@media(max-width:520px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.drh{grid-template-columns:80px minmax(0,1fr)}.drh .pic{height:116px}}
 .empty{padding:36px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line2);border-radius:16px}
 .note{font-size:13px;color:var(--dim);margin:12px 0 0}
 .tkt{position:relative;border-radius:18px;padding:2px;background:var(--gg)}
@@ -224,6 +278,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
  </section>
 </main>
 <footer><div class="in">OG Player Props · Data: ESPN public scoreboard, The Odds API (optional). Team colours are used for identification only. Not affiliated with any league or sportsbook.</div></footer>
+<div class="ov" id="ov" aria-hidden="true"><div class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Player research"></div></div>
 <div class="sbar" id="sbar"><span id="sbt"></span><button id="sbgo">View ticket</button></div>
 
 <script>
@@ -290,11 +345,17 @@ function implied(g,team){
  const isFav=g.fav==team;
  if(g.ml){const o=g.sp,p=o<0?-o/(-o+100):100/(o+100),sh=.5+(p-.5)*.6;return g.tot*(isFav?sh:1-sh)}
  return g.tot/2+(isFav?1:-1)*g.sp/2}
-function factor(p,g){
- const imp=implied(g,p.team),fav=g.fav==p.team,s=p.stat;
- if(p.lg=="NBA"||p.lg=="NCAAB"){const nb=p.lg=="NBA",ti=nb?115:72,tt=nb?230:144;let f=s=="REB"?(g.tot/tt)**.25:(imp/ti)**.45;if(fav&&g.sp>=6.5&&s!="REB")f*=.985-Math.max(0,g.sp-10)*.004;return Math.max(.85,f)}
- if(p.lg=="NFL"||p.lg=="NCAAF"){const tb=p.lg=="NFL"?22.5:28;if(s=="RYD")return (imp/tb)**.25*(fav?1.02:.97);let f=(imp/tb)**.3;if(g.sp>=3)f*=fav?.98:1.02;return f}
- return (imp/3.05)**.7}
+function parts(p,g){
+ const imp=implied(g,p.team),fav=g.fav==p.team,s=p.stat,o=[],I=v=>v.toFixed(1);
+ if(p.lg=="NBA"||p.lg=="NCAAB"){const nb=p.lg=="NBA",ti=nb?115:72,tt=nb?230:144;
+  if(s=="REB")o.push([`Game total ${g.tot} vs typical ${tt}: more shots, more boards`,(g.tot/tt)**.25]);else o.push([`Team implied score ${I(imp)} vs typical ${ti}`,(imp/ti)**.45]);
+  if(fav&&g.sp>=6.5&&s!="REB")o.push([`Blowout risk as a ${g.sp}-point favorite: fewer minutes`,.985-Math.max(0,g.sp-10)*.004])}
+ else if(p.lg=="NFL"||p.lg=="NCAAF"){const tb=p.lg=="NFL"?22.5:28;
+  if(s=="RYD"){o.push([`Team implied score ${I(imp)} vs typical ${tb}`,(imp/tb)**.25]);o.push([fav?"Favorite: leans on the run late":"Underdog: abandons the run late",fav?1.02:.97])}
+  else{o.push([`Team implied score ${I(imp)} vs typical ${tb}`,(imp/tb)**.3]);if(g.sp>=3)o.push([fav?"Favorite: passes less with a lead":"Underdog: throws more from behind",fav?.98:1.02])}}
+ else o.push([`Team implied goals ${I(imp)} vs typical 3.05`,(imp/3.05)**.7]);
+ return o}
+function factor(p,g){const f=parts(p,g).reduce((a,x)=>a*x[1],1);return p.lg=="NBA"||p.lg=="NCAAB"?Math.max(.85,f):f}
 function lineFor(p){if(POIS(p.stat))return p.stat=="PTD"?1.5:.5;let l=Math.round(p.avg*2)/2;if(l%1==0)l-=.5;return l}
 function pOver(stat,mean,line){return POIS(stat)?1-pcdf(Math.floor(line),mean):1-ncdf(line,mean,Math.max(.8,line*SD[stat]))}
 function build(){
@@ -361,7 +422,7 @@ function rRail(){
   return`<button class="gc" data-g="${esc(k)}" aria-pressed="${S.game==k}"><header><span>${esc(g.lg)}</span><span class="${g.state=="in"?"lv":""}">${esc(gstat(g))}</span></header>${tm(g.away,g.as)}${tm(g.home,g.hs)}<div class="gl"><span>${g.ml?"Moneyline":"Spread"} <b class="n">${esc(spTxt(g))}</b></span><span>Total <b class="n">${g.tot}</b></span></div></button>`}).join("")}
 function rFeat(){
  const top=PR.filter(p=>!p.lock).sort((a,b)=>b.edge-a.edge).slice(0,3);
- $("#feat").innerHTML=top.length?top.map(p=>{const sel=S.slip.find(l=>l.id==p.id&&l.side==p.side);return`<article class="fc"><div class="pic">${avatar(p.name,p.team,1,p.lg)}</div><div class="body"><div class="fw"><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(T(p.team,p.lg).name)}</div><h3 class="d">${esc(p.name)}</h3><div class="fl"><em>${p.side=="over"?"Over":"Under"} ${p.line}</em> ${esc(LBL[p.stat])} <span class="n" style="color:var(--mute)">${am(p.side=="over"?p.over:p.under)}</span></div><div style="font-size:13px;color:var(--mute)">Projection <b style="color:var(--ink)" class="n">${p.proj.toFixed(1)}</b> vs season ${p.avg.toFixed(1)} · ${Math.round((p.side=="over"?p.po:1-p.po)*100)}% to hit</div><div class="row2"><span class="edge">+${p.edge.toFixed(1)}% edge</span><button class="pk${p.side=="under"?" u":""}" style="min-height:40px;padding:0 14px" data-id="${esc(p.id)}" data-s="${p.side}" aria-pressed="${!!sel}"><b>${sel?"On ticket":"Add to ticket"}</b></button></div></div></article>`}).join(""):`<div class="empty">All of tonight's games have started. New lines appear with the next slate.</div>`}
+ $("#feat").innerHTML=top.length?top.map(p=>{const sel=S.slip.find(l=>l.id==p.id&&l.side==p.side);return`<article class="fc"><div class="pic">${avatar(p.name,p.team,1,p.lg)}</div><div class="body"><div class="fw"><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(T(p.team,p.lg).name)}</div><h3 class="d">${esc(p.name)}</h3><div class="fl"><em>${p.side=="over"?"Over":"Under"} ${p.line}</em> ${esc(LBL[p.stat])} <span class="n" style="color:var(--mute)">${am(p.side=="over"?p.over:p.under)}</span></div><div style="font-size:13px;color:var(--mute)">Projection <b style="color:var(--ink)" class="n">${p.proj.toFixed(1)}</b> vs season ${p.avg.toFixed(1)} · ${Math.round((p.side=="over"?p.po:1-p.po)*100)}% to hit</div><div class="row2"><span class="edge">+${p.edge.toFixed(1)}% edge</span><button class="pk${p.side=="under"?" u":""}" style="min-height:40px;padding:0 14px" data-id="${esc(p.id)}" data-s="${p.side}" aria-pressed="${!!sel}"><b>${sel?"On ticket":"Add to ticket"}</b></button><button class="rsb" data-res="${esc(p.id)}">Research</button></div></div></article>`}).join(""):`<div class="empty">All of tonight's games have started. New lines appear with the next slate.</div>`}
 function rBoard(){
  const lgs=["All",...new Set(GM.map(g=>g.lg))];
  $("#lgs").innerHTML=lgs.map(l=>`<button data-lg="${esc(l)}" aria-pressed="${S.lg==l}">${esc(l)}</button>`).join("");
@@ -372,7 +433,7 @@ function rBoard(){
  $("#cnt").textContent=`${rows.length} of ${PR.length} lines`;
  if(!rows.length){$("#board").innerHTML=`<div class="empty">No lines match. Try another league, clear the search or turn off OG picks only.</div>`;return}
  $("#board").innerHTML=rows.map(p=>{const sel=S.slip.find(l=>l.id==p.id),pc=Math.round((p.side=="over"?p.po:1-p.po)*100),fair=pToAm(p.side=="over"?p.po:1-p.po);
-  return`<article class="r${sel?" on":""}${p.lock?" lock":""}"><div class="who">${avatar(p.name,p.team,0,p.lg)}<div><b>${esc(p.name)}</b><small><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(p.team)} ${p.g.home==p.team?"vs":"at"} ${esc(p.opp)}</small><small>${esc(gstat(p.g))} · ${esc(spTxt(p.g))} · O/U ${p.g.tot}</small></div></div>
+  return`<article class="r${sel?" on":""}${p.lock?" lock":""}"><div class="who"><button class="av" data-res="${esc(p.id)}" aria-label="Research ${esc(p.name)}">${avatar(p.name,p.team,0,p.lg)}</button><div><b><button class="nm" data-res="${esc(p.id)}">${esc(p.name)}</button> <button class="rsb" data-res="${esc(p.id)}">Research</button></b><small><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(p.team)} ${p.g.home==p.team?"vs":"at"} ${esc(p.opp)}</small><small>${esc(gstat(p.g))} · ${esc(spTxt(p.g))} · O/U ${p.g.tot}</small></div></div>
   <div class="ln"><div class="d n">${p.line}</div><small>${esc(LBL[p.stat])}</small>${p.book?`<small style="color:var(--g)">Book line</small>`:""}</div>
   <div class="cv">${curve(p)}</div>
   <div class="md">Season <b class="n">${p.avg.toFixed(1)}</b> · Proj <b class="n">${p.proj.toFixed(1)}</b><br>Model <b>${pc}% ${p.side}</b> · fair <span class="n">${am(fair)}</span><br>${p.edge>=4?`<span class="og">OG pick · +${p.edge.toFixed(1)}% edge</span>`:`Edge <span class="n">+${p.edge.toFixed(1)}%</span>`}</div>
@@ -405,7 +466,7 @@ function rFeed(){
  $("#feedinfo").textContent=live?`Connected to ESPN's free public scoreboard. Scores, game status, spreads and totals refresh every 60 seconds, and lines rebuild from the latest season stats.${BOOK?` ${BOOK} lines are real sportsbook numbers from The Odds API.`:""}`:`This copy runs on an ESPN snapshot from ${at} on Monday, because Claude-hosted pages can't call outside sites. Opened from any normal web host, the same file switches to live ESPN data on its own and refreshes every 60 seconds.`;
  $("#oload").disabled=!live;$("#rf").disabled=!live;
  $("#srcnote").textContent=`Players, averages, spreads and totals: ESPN${live?"":" snapshot"}. ${BOOK?"Book lines: The Odds API. ":""}Other lines are OG model lines, not sportsbook numbers. Football and hockey averages are season totals divided by games played. College football lines appear automatically on game days.`}
-function render(){$("#bal").textContent=fmt(S.bal);rHero();rRail();rFeat();rBoard();rTicket();rTickets();rFeed();save()}
+function render(){if(RES){RES=byId(RES.id)||null;if(RES)rRes();else closeRes()}$("#bal").textContent=fmt(S.bal);rHero();rRail();rFeat();rBoard();rTicket();rTickets();rFeed();save()}
 function rebuild(){build();const ids=new Set(PR.filter(p=>!p.lock).map(p=>p.id));S.slip=S.slip.filter(l=>ids.has(l.id));render()}
 
 /* ---------- live ESPN feed (works when hosted outside Claude) ---------- */
@@ -425,7 +486,7 @@ async function fetchLive(){
   const st=c.status?.type||{};
   gm.push({lg,away:a.team.abbreviation,home:h.team.abbreviation,date:e.date,state:st.state||"pre",detail:st.shortDetail||"",as:+a.score||0,hs:+h.score||0,fav,sp,tot:+o.overUnder||({NBA:228,NFL:44,NHL:6,NCAAB:144,NCAAF:55})[lg],ml});
   for(const x of [h,a]){const team=x.team.abbreviation,gp=gpOf(x.records?.[0]?.summary);
-   for(const L of x.leaders||[]){const top=L.leaders?.[0];if(!top)continue;const nm=top.athlete?.displayName,pos=top.athlete?.position?.abbreviation||"",dv=String(top.displayValue||""),add=(stat,avg)=>pl.push({lg,name:nm,pos,team,stat,avg});
+   for(const L of x.leaders||[]){const top=L.leaders?.[0];if(!top)continue;const nm=top.athlete?.displayName,pos=top.athlete?.position?.abbreviation||"",dv=String(top.displayValue||""),add=(stat,avg)=>pl.push({lg,name:nm,pos,team,stat,avg,aid:top.athlete?.id});
     const num=re=>{const k=dv.match(re);return k?+k[1].replace(/,/g,""):NaN};
     if(lg=="NBA"||lg=="NCAAB"){if(L.name=="pointsPerGame")add("PTS",+top.value);else if(L.name=="reboundsPerGame")add("REB",+top.value);else if(L.name=="assistsPerGame")add("AST",+top.value);else if(L.name=="rating"){const p=num(/([\d.]+) PPG/),r=num(/([\d.]+) RPG/),s=num(/([\d.]+) APG/);if(isFinite(p))add("PTS",p);if(isFinite(p+r+s))add("PRA",+(p+r+s).toFixed(1))}}
     else if(lg=="NFL"||lg=="NCAAF"){if(/passing/i.test(L.name)){add("PYD",num(/([\d,]+) YDS/)/gp);add("PTD",num(/(\d+) TD/)/gp)}else if(/rushing/i.test(L.name))add("RYD",num(/([\d,]+) YDS/)/gp);else if(/receiving/i.test(L.name)){add("RECYD",num(/([\d,]+) YDS/)/gp);add("REC",num(/(\d+) REC/)/gp)}}
@@ -457,9 +518,53 @@ const rnorm=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();r
 const rpois=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
 const sim=l=>POIS(l.stat)?rpois(l.proj):Math.max(0,Math.round(l.proj+rnorm()*Math.max(.8,l.line*SD[l.stat])));
 
+/* ---------- research ---------- */
+const LOGS={},LOGERR={};let RES=null;
+const SKEY={PTS:["points"],REB:["totalRebounds","rebounds"],AST:["assists"],PYD:["passingYards"],PTD:["passingTouchdowns"],RYD:["rushingYards"],RECYD:["receivingYards"],REC:["receptions"],G:["goals"],A:["assists"],P:["points"]};
+async function loadLog(p){
+ if(!p.aid||LOGS[p.aid]||LOGERR[p.aid])return;
+ try{const d=await fetch(`https://site.web.api.espn.com/apis/common/v3/sports/${PATHS[p.lg]}/athletes/${encodeURIComponent(p.aid)}/gamelog`).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const names=d.names||[],meta=d.events||{},rows=[];
+  for(const st of d.seasonTypes||[]){if(/pre/i.test(st.displayName||""))continue;for(const c of st.categories||[])for(const e of c.events||[]){const m=meta[e.eventId]||{};const v={};names.forEach((n,i)=>{const x=parseFloat(String(e.stats?.[i]??"").replace(/,/g,""));if(isFinite(x))v[n]=x});rows.push({date:m.gameDate||"",opp:m.opponent?.abbreviation||"",home:m.atVs!="@",res:m.gameResult||"",v})}}
+  rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  LOGS[p.aid]=rows}catch(e){LOGERR[p.aid]=1}
+ if(RES&&RES.aid==p.aid)rRes()}
+const statOf=(r,stat)=>{if(stat=="PRA"){const a=r.v.points,b=r.v.totalRebounds??r.v.rebounds,c=r.v.assists;return [a,b,c].every(isFinite)?a+b+c:NaN}for(const k of SKEY[stat]||[])if(isFinite(r.v[k]))return r.v[k];return NaN};
+function quant(p,q){if(POIS(p.stat)){let k=0;while(pcdf(k,p.proj)<q&&k<60)k++;return k}const sd=Math.max(.8,p.line*SD[p.stat]);let lo=p.proj-4*sd,hi=p.proj+4*sd;for(let i=0;i<40;i++){const m=(lo+hi)/2;ncdf(m,p.proj,sd)<q?lo=m:hi=m}return Math.max(0,(lo+hi)/2)}
+function rRes(){
+ const p=RES;if(!p)return;const g=p.g,t=T(p.team,p.lg),o=T(p.opp,p.lg),sel=S.slip.find(l=>l.id==p.id),mine=PR.filter(x=>x.name==p.name);
+ const pc=Math.round((p.side=="over"?p.po:1-p.po)*100),fair=pToAm(p.side=="over"?p.po:1-p.po),f1=v=>(Math.round(v*10)/10).toFixed(1);
+ let run=p.avg;const wf=parts(p,g).map(([l,m])=>{run*=m;const pct=(m-1)*100;return`<div class="wr"><span>${esc(l)}</span><span class="${pct>=0?"up":"dn"}">${pct>=0?"+":""}${pct.toFixed(1)}%</span><span class="n">${f1(run)}</span></div>`}).join("");
+ const q10=quant(p,.1),q50=quant(p,.5),q90=quant(p,.9),lo=Math.min(q10,p.line)*0.85,hi=Math.max(q90,p.line)*1.12||1,X=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+ const imp=implied(g,p.team),impO=implied(g,p.opp);
+ let form;
+ const rows=p.aid?LOGS[p.aid]:null;
+ if(rows&&rows.length){const vals=rows.map(r=>({...r,x:statOf(r,p.stat)})).filter(r=>isFinite(r.x));
+  const L10=vals.slice(0,10).reverse(),mx=Math.max(p.line*1.4,...L10.map(r=>r.x))||1,hit=a=>a.length?Math.round(a.filter(r=>r.x>p.line).length/a.length*100):null,av=a=>a.length?a.reduce((s,r)=>s+r.x,0)/a.length:NaN;
+  const h=vals.filter(r=>r.home),a=vals.filter(r=>!r.home),vo=vals.filter(r=>r.opp==p.opp);
+  form=`<div class="gl10"><div class="ln2" style="bottom:${(p.line/mx*86).toFixed(1)}%"><span>Line ${p.line}</span></div>${L10.map(r=>`<div class="c${r.x>p.line?"":" u"}"><i style="height:${Math.max(2,r.x/mx*86)}%"></i></div>`).join("")}</div><div class="glx">${L10.map(r=>`<span><b class="n" style="display:block;color:var(--ink);font-size:13px">${r.x}</b>${r.home?"":"@"}${esc(r.opp)}</span>`).join("")}</div>
+  <div class="hr">${[["L5 over",hit(vals.slice(0,5)),"%"],["L10 over",hit(vals.slice(0,10)),"%"],["Season over",hit(vals),"%"],["L5 average",av(vals.slice(0,5)),""],["Home avg",av(h),""],["Away avg",av(a),""],[`vs ${p.opp}`,vo.length?av(vo):NaN,vo.length?` (${vo.length}g)`:""]].map(([l,v,u])=>`<div><b class="n">${v==null||!isFinite(v)?"–":(u=="%"?v+"%":f1(v)+(u||""))}</b><span>${esc(l)}</span></div>`).join("")}</div><p class="mutep">Last ${L10.length} games from ESPN. Gold bars went over tonight's line.</p>`}
+ else if(p.aid&&LOGERR[p.aid])form=`<p class="mutep">ESPN didn't return a game log for this player just now. Try Update in a minute.</p>`;
+ else if(p.aid)form=`<p class="mutep">Loading the game log from ESPN…</p>`;
+ else form=`<p class="mutep">Game-by-game logs, hit rates and home and away splits load on the live site, where the app can reach ESPN. This copy is a snapshot.</p>`;
+ $("#dr").innerHTML=`<div class="drh"><div class="pic">${avatar(p.name,p.team,1,p.lg)}</div><div><p><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(t.name)} ${esc(t.rec)}</p><h2 class="d">${esc(p.name)}</h2><p>${g.home==p.team?"vs":"at"} ${esc(o.name)} ${esc(o.rec)} · ${esc(gstat(g))}</p><div class="chips">${mine.map(x=>`<button data-res="${esc(x.id)}" aria-pressed="${x.id==p.id}">${esc(LBL[x.stat])} ${x.line}</button>`).join("")}</div></div><button class="cls" id="cls" aria-label="Close research">×</button></div>
+ <div class="drs"><div class="kf">${[[p.line,"Line"+(p.book?" · book":"")],[f1(p.avg),"Season average"],[f1(p.proj),"Projection"],[pc+"%","Model "+p.side],[am(fair),"Fair odds"],[am(p.side=="over"?p.over:p.under),"Price "+p.side],["+"+p.edge.toFixed(1)+"%","Edge"],[f1(p.proj-p.line),"Proj minus line"]].map(([v,l])=>`<div><b class="n${l=="Edge"?" gold":""}">${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div></div>
+ <div class="drs"><h3 class="d">Recent form</h3>${form}</div>
+ <div class="drs"><h3 class="d">How we got ${f1(p.proj)}</h3><div class="wf"><div class="wr"><span>Season average</span><span></span><span class="n">${f1(p.avg)}</span></div>${wf}<div class="wr tot"><span>Tonight's projection</span><span></span><span class="n">${f1(p.proj)}</span></div></div></div>
+ <div class="drs"><h3 class="d">Range of outcomes</h3><div class="rng"><div class="bar" style="left:${X(q10)}%;right:${(100-X(q90)).toFixed(1)}%"></div><div class="mk" style="left:${X(p.line)}%"><span>Line ${p.line}</span></div><div class="q" style="left:${X(q10)}%"><span>${f1(q10)}</span></div><div class="q" style="left:${X(q50)}%"><span>${f1(q50)}</span></div><div class="q" style="left:${X(q90)}%"><span>${f1(q90)}</span></div></div><p class="mutep">Eight in ten simulated games land between ${f1(q10)} and ${f1(q90)}, with ${f1(q50)} in the middle. Chance of going over ${p.line}: ${Math.round(p.po*100)}%.</p></div>
+ <div class="drs"><h3 class="d">Matchup</h3><table class="mt"><tr><td>${esc(p.team)} implied ${g.ml?"goals":"points"}</td><td class="n">${f1(imp)}</td></tr><tr><td>${esc(p.opp)} implied ${g.ml?"goals":"points"}</td><td class="n">${f1(impO)}</td></tr><tr><td>${g.ml?"Moneyline":"Spread"}</td><td class="n">${esc(spTxt(g))}</td></tr><tr><td>Game total</td><td class="n">${g.tot}</td></tr><tr><td>Records</td><td class="n">${esc(p.team)} ${esc(t.rec)} · ${esc(p.opp)} ${esc(o.rec)}</td></tr></table></div>
+ <div class="drb">${p.lock?`<button class="pk" disabled style="grid-column:1/-1"><b>Picks closed</b><span>${esc(gstat(g))}</span></button>`:`<button class="pk" data-id="${esc(p.id)}" data-s="over" aria-pressed="${sel?.side=="over"}"><b>Over ${p.line}</b><span class="n">${am(p.over)}</span></button><button class="pk u" data-id="${esc(p.id)}" data-s="under" aria-pressed="${sel?.side=="under"}"><b>Under ${p.line}</b><span class="n">${am(p.under)}</span></button>`}</div>`}
+let lastFocus=null;
+function openRes(id){const p=byId(id);if(!p)return;if(!RES)lastFocus=document.activeElement;RES=p;rRes();const ov=$("#ov");ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#cls")?.focus();if(FEED=="live")loadLog(p)}
+function closeRes(){RES=null;const ov=$("#ov");ov.classList.remove("open");ov.setAttribute("aria-hidden","true");document.body.style.overflow="";lastFocus?.focus?.()}
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&RES)closeRes()});
+$("#ov").addEventListener("click",e=>{if(e.target.id=="ov")closeRes()});
+
 /* ---------- events ---------- */
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.res){openRes(b.dataset.res);return}
+ if(b.id=="cls"){closeRes();return}
  if(b.dataset.id){const i=S.slip.findIndex(l=>l.id==b.dataset.id);
   if(i>=0&&S.slip[i].side==b.dataset.s)S.slip.splice(i,1);else if(i>=0)S.slip[i].side=b.dataset.s;else if(S.slip.length<10)S.slip.push({id:b.dataset.id,side:b.dataset.s});render();return}
  if(b.dataset.rm){S.slip=S.slip.filter(l=>l.id!=b.dataset.rm);render();return}
