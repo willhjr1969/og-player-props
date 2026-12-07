@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OG Player Props</title>
-<meta name="claude:search" content="A black and gold player props app for over/under picks on tonight's NBA, NFL, NHL, college basketball and college football games. Browse real games and players with model lines, projections, probability curves and edges, build a parlay or straight bets on a gold-framed ticket with demo points, open a research panel with game logs, hit rates and a projection breakdown, and play tickets out. Pulls live ESPN scores when hosted outside Claude has an Update button, and takes a free Odds API key for sportsbook lines. Similar to a premium sportsbook or pick'em app.">
+<meta name="claude:search" content="A black and gold player props research app for over/under picks on today's NBA, NFL, NHL, college basketball and college football games. Browse real games and players with model lines, projections, probability curves and edges, open a research panel with game logs and hit rates, and save or copy pick cards. Pulls live ESPN scores when hosted outside Claude and takes a free Odds API key for sportsbook lines. Similar to a premium pick'em or props research app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -261,7 +261,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
   <button class="upd" id="upd" aria-label="Update scores and lines"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="updt">Update</span></button>
   <span class="pill" id="feedpill"><i class="dot"></i><span id="feedtxt">Snapshot</span></span>
   <button class="so" id="so">Sign out</button>
-  <div class="bal"><small>Demo balance</small><b class="n gold" id="bal">10,000</b></div>
  </div>
 </nav>
 
@@ -291,15 +290,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
    <div class="board" id="board"></div>
    <p class="note" id="srcnote"></p>
   </section>
-  <aside class="side" id="slip" aria-label="Pick slip">
+  <aside class="side" id="slip" aria-label="My picks">
    <div class="tkt"><div id="ticket"></div></div>
-   <div class="tks"><h3 class="d">My tickets</h3><div id="tks"></div></div>
+   <div class="tks"><h3 class="d">Saved cards</h3><div id="tks"></div></div>
   </aside>
  </div>
  <section class="info" aria-label="About the data">
   <div class="card"><h3 class="d">How the lines work</h3><ul><li>Players and season averages come from ESPN's free public feed.</li><li>Each line is set at the player's season average, the way books open a number. Prices follow from that average.</li><li>The projection then adjusts for tonight: the team's implied score from the spread and total, game script, and blowout risk.</li><li>Edge is the model's win chance minus the price's no-vig chance. Four points or more earns the OG pick tag.</li></ul></div>
   <div class="card"><h3 class="d">Live feed</h3><p id="feedinfo"></p><label for="oak" style="font-size:13px;font-weight:700;color:var(--mute)">The Odds API key (free plan, 500 credits a month)</label><input id="oak" type="password" autocomplete="off" placeholder="Paste your free key"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="oload">Load sportsbook lines</button><button class="btn o" id="rf">Refresh ESPN now</button></div><div class="msg" id="omsg" role="status"></div><p style="margin:6px 0 0">Get a free key at <a href="https://the-odds-api.com/" target="_blank" rel="noopener">the-odds-api.com</a>. It stays in this browser only.</p></div>
-  <div class="card"><h3 class="d">Play it right</h3><p>Demo points only. Nothing here takes or pays real money. Tickets settle with a simulation built on each player's projection, so results are for fun.</p><p>If betting stops being fun, call 1-800-GAMBLER (1-800-426-2537) for free, confidential help. 21+ where sports betting is legal.</p><button class="btn o" id="reset">Reset demo balance</button></div>
+  <div class="card"><h3 class="d">Play it right</h3><p>OG Player Props is a research and picks tool. It doesn't take bets or handle money. Place any wagers with a licensed sportsbook where it's legal for you.</p><p>If betting stops being fun, call 1-800-GAMBLER (1-800-426-2537) for free, confidential help. 21+ where sports betting is legal.</p></div>
  </section>
 </main>
 <footer><div class="in">OG Player Props · Data: ESPN public scoreboard, The Odds API (optional). Team colours are used for identification only. Not affiliated with any league or sportsbook.</div></footer>
@@ -314,7 +313,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
  <p class="gfine">Billing and cancellation are handled securely by Whop. Cancel any time before your trial ends and you won't be charged. For entertainment and information only. 21+. If betting stops being fun, call 1-800-GAMBLER.</p>
 </div></div>
 <div class="ov" id="ov" aria-hidden="true"><div class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Player research"></div></div>
-<div class="sbar" id="sbar"><span id="sbt"></span><button id="sbgo">View ticket</button></div>
+<div class="sbar" id="sbar"><span id="sbt"></span><button id="sbgo">View picks</button></div>
 
 <script>
 {
@@ -434,7 +433,7 @@ function scene(){
 
 /* ---------- state ---------- */
 const KEY="ogpp-v2";
-let S={bal:10000,slip:[],mode:"parlay",stake:100,tickets:[],lg:"All",game:"",sort:"edge",q:"",og:false};
+let S={slip:[],tickets:[],lg:"All",game:"",sort:"edge",q:"",og:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
@@ -474,27 +473,23 @@ function rBoard(){
   <div class="cv">${curve(p)}</div>
   <div class="md">Season <b class="n">${p.avg.toFixed(1)}</b> · Proj <b class="n">${p.proj.toFixed(1)}</b><br>Model <b>${pc}% ${p.side}</b> · fair <span class="n">${am(fair)}</span><br>${p.edge>=4?`<span class="og">OG pick · +${p.edge.toFixed(1)}% edge</span>`:`Edge <span class="n">+${p.edge.toFixed(1)}%</span>`}</div>
   <div class="bt">${p.lock?`<button class="pk" disabled style="grid-column:1/-1"><b>Picks closed</b><span>${esc(gstat(p.g))}</span></button>`:`<button class="pk" data-id="${esc(p.id)}" data-s="over" aria-pressed="${sel?.side=="over"}"><b>Over</b><span class="n">${am(p.over)}</span></button><button class="pk u" data-id="${esc(p.id)}" data-s="under" aria-pressed="${sel?.side=="under"}"><b>Under</b><span class="n">${am(p.under)}</span></button>`}</div></article>`}).join("")}
-function quote(){const legs=S.slip,st=Math.max(0,+S.stake||0);
- if(S.mode=="parlay"){const d=legs.reduce((a,l)=>a*dec(legOdds(l)),1);return{risk:st,win:st*d,d}}
- return{risk:st*legs.length,win:legs.reduce((a,l)=>a+st*dec(legOdds(l)),0),d:0}}
+function pickText(legs){return legs.map(l=>`${l.name} ${l.side=="over"?"Over":"Under"} ${l.line} ${LBL[l.stat]} (${am(l.odds)})`).join("\n")}
+function curLegs(){return S.slip.filter(l=>byId(l.id)).map(l=>{const p=byId(l.id);return{id:l.id,name:p.name,stat:p.stat,line:p.line,side:l.side,odds:legOdds(l),pc:Math.round((l.side=="over"?p.po:1-p.po)*100),team:p.team,lg:p.lg}})}
 function rTicket(){
- const legs=S.slip.filter(l=>byId(l.id)),q=quote(),n=legs.length,names=legs.map(l=>byId(l.id).name),dup=names.some((x,i)=>names.indexOf(x)!=i),min=S.mode=="parlay"?2:1,ok=n>=min&&q.risk>0&&q.risk<=S.bal;
- const hit=S.mode=="parlay"&&n?legs.reduce((a,l)=>{const p=byId(l.id);return a*(l.side=="over"?p.po:1-p.po)},1):0;
- $("#ticket").innerHTML=`<h2 class="d gold">Ticket</h2><div class="tsub"><span>${n} ${n==1?"pick":"picks"}</span><span>${S.mode=="parlay"&&n>1?"Model hit chance "+Math.round(hit*100)+"%":"Demo points"}</span></div>
- ${n?legs.map(l=>{const p=byId(l.id);return`<div class="leg">${avatar(p.name,p.team,0,p.lg)}<div><b>${esc(p.name)}</b><small>${l.side=="over"?"Over":"Under"} ${p.line} ${esc(LBL[p.stat])}</small></div><span class="n" style="font-weight:700">${am(legOdds(l))}</span><button class="x" data-rm="${esc(l.id)}" aria-label="Remove ${esc(p.name)}">×</button></div>`}).join(""):`<p style="margin:14px 0;color:var(--mute)">Tap Over or Under on any line to add it here. Parlays need two or more picks.</p>`}
- ${dup&&S.mode=="parlay"?`<div class="warn">Two legs on the same player move together, so most books limit these parlays.</div>`:""}
- <div class="mode"><button data-m="parlay" aria-pressed="${S.mode=="parlay"}">Parlay</button><button data-m="straight" aria-pressed="${S.mode=="straight"}">Straight bets</button></div>
- <div class="stk"><label for="stake">${S.mode=="parlay"?"Stake":"Stake per pick"}</label><input id="stake" inputmode="numeric" value="${esc(S.stake)}">${[50,100,250,500].map(v=>`<button data-st="${v}">${v}</button>`).join("")}</div>
- <div class="pay"><div><small>${S.mode=="parlay"&&n>1?`Odds ${am(toAm(q.d))} · ${q.d.toFixed(2)}x`:`Risk ${fmt(q.risk)}`}</small><small>To collect</small></div><div class="d n gold">${fmt(n?q.win:0)}</div></div>
- <button class="lockb" id="lock" ${ok?"":"disabled"}>${n<min?(S.mode=="parlay"?"Add 2+ picks for a parlay":"Add a pick"):q.risk>S.bal?"Not enough points":"LOCK IT IN"}</button>`;
+ const legs=curLegs(),n=legs.length,names=legs.map(l=>l.name),dup=names.some((x,i)=>names.indexOf(x)!=i);
+ const d=legs.reduce((a,l)=>a*dec(l.odds),1),hit=legs.reduce((a,l)=>a*l.pc/100,1);
+ $("#ticket").innerHTML=`<h2 class="d gold">My picks</h2><div class="tsub"><span>${n} ${n==1?"pick":"picks"}</span><span>${n>1?"Model chance all hit "+Math.round(hit*100)+"%":n?"Model chance "+legs[0].pc+"%":""}</span></div>
+ ${n?legs.map(l=>`<div class="leg">${avatar(l.name,l.team,0,l.lg)}<div><b>${esc(l.name)}</b><small>${l.side=="over"?"Over":"Under"} ${l.line} ${esc(LBL[l.stat])} · ${l.pc}%</small></div><span class="n" style="font-weight:700">${am(l.odds)}</span><button class="x" data-rm="${esc(l.id)}" aria-label="Remove ${esc(l.name)}">×</button></div>`).join(""):`<p style="margin:14px 0;color:var(--mute)">Tap Over or Under on any line to build your card. Save it to track it, or copy it to share.</p>`}
+ ${dup?`<div class="warn">Two picks on the same player move together, so most books won't parlay them.</div>`:""}
+ ${n>1?`<div class="pay"><div><small>Combined odds if parlayed</small><small>${d.toFixed(2)}x</small></div><div class="d n gold">${am(toAm(d))}</div></div>`:""}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="lockb" id="lock" ${n?"":"disabled"} style="margin:0">SAVE PICKS</button><button class="lockb" id="copyp" ${n?"":"disabled"} style="margin:0;background:transparent;border:1px solid var(--g3);color:var(--g2)">COPY</button></div><div class="msg" id="pmsg" role="status"></div>`;
  $("#sbar").classList.toggle("has",n>0);
- $("#sbt").textContent=`${n} ${n==1?"pick":"picks"} · collect ${fmt(q.win)}`}
-function rTickets(fresh){
- if(!S.tickets.length){$("#tks").innerHTML=`<p class="note">Locked tickets land here. Play them out to see if your picks hit.</p>`;return}
- $("#tks").innerHTML=S.tickets.slice().reverse().map(t=>{const done=t.status!="open";
-  return`<div class="tk${fresh==t.id?" fresh":""}"><header><span>${t.mode=="parlay"?t.legs.length+"-leg parlay":"Straights ×"+t.legs.length}</span>${done?`<span class="stamp ${t.status=="won"?"w":"l"}">${t.status=="won"?"CASHED":"LOST"}</span>`:`<span class="n" style="color:var(--mute)">Risk ${fmt(t.risk)}</span>`}</header>
-  <ul>${t.legs.map(l=>`<li><span>${esc(l.name)} ${l.side=="over"?"O":"U"} ${l.line} ${esc(LBL[l.stat])}</span>${l.res==null?`<span class="n">${am(l.odds)}</span>`:`<span class="n ${l.hit?"w":"l"}">${l.res} ${l.hit?"✓":"✗"}</span>`}</li>`).join("")}</ul>
-  ${done?`<div class="n" style="font-weight:700">${t.paid>0?"Collected "+fmt(t.paid):"No return"}</div>`:`<button class="play" data-play="${t.id}">Play it out · collect up to ${fmt(t.win)}</button>`}</div>`}).join("")}
+ $("#sbt").textContent=`${n} ${n==1?"pick":"picks"}${n>1?" · "+am(toAm(d)):""}`}
+function rTickets(){
+ const T2=S.tickets.filter(t=>t.legs&&!t.stake);
+ if(!T2.length){$("#tks").innerHTML=`<p class="note">Saved cards land here, so you can come back to your picks.</p>`;return}
+ $("#tks").innerHTML=T2.slice().reverse().map(t=>`<div class="tk"><header><span>${t.legs.length} ${t.legs.length==1?"pick":"picks"} · ${esc(new Date(t.id).toLocaleString("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"numeric",minute:"2-digit"}))} CT</span><button class="x" data-del="${t.id}" aria-label="Delete saved card">×</button></header>
+  <ul>${t.legs.map(l=>`<li><span>${esc(l.name)} ${l.side=="over"?"O":"U"} ${l.line} ${esc(LBL[l.stat])}</span><span class="n">${am(l.odds)}</span></li>`).join("")}</ul><button class="play" data-cp="${t.id}">Copy card</button></div>`).join("")}
 function rFeed(){
  const live=FEED=="live",at=new Date(FEEDAT).toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT";
  $("#feedpill").classList.toggle("live",live);
@@ -502,7 +497,7 @@ function rFeed(){
  $("#feedinfo").textContent=live?`Connected to ESPN's free public scoreboard. Scores, game status, spreads and totals refresh every 60 seconds, and lines rebuild from the latest season stats.${BOOK?` ${BOOK} lines are real sportsbook numbers from The Odds API.`:""}`:`This copy runs on an ESPN snapshot from ${at} on Monday, because Claude-hosted pages can't call outside sites. Opened from any normal web host, the same file switches to live ESPN data on its own and refreshes every 60 seconds.`;
  $("#oload").disabled=!live;$("#rf").disabled=!live;
  $("#srcnote").textContent=`Players, averages, spreads and totals: ESPN${live?"":" snapshot"}. ${BOOK?"Book lines: The Odds API. ":""}Other lines are OG model lines, not sportsbook numbers. Football and hockey averages are season totals divided by games played. College football lines appear automatically on game days.`}
-function render(){if(RES){RES=byId(RES.id)||null;if(RES)rRes();else closeRes()}$("#bal").textContent=fmt(S.bal);rHero();rRail();rFeat();rBoard();rTicket();rTickets();rFeed();save()}
+function render(){if(RES){RES=byId(RES.id)||null;if(RES)rRes();else closeRes()}rHero();rRail();rFeat();rBoard();rTicket();rTickets();rFeed();save()}
 function rebuild(){build();const ids=new Set(PR.filter(p=>!p.lock).map(p=>p.id));S.slip=S.slip.filter(l=>ids.has(l.id));render()}
 
 /* ---------- live ESPN feed (works when hosted outside Claude) ---------- */
@@ -639,19 +634,13 @@ document.addEventListener("click",async e=>{
  if(b.dataset.id){const i=S.slip.findIndex(l=>l.id==b.dataset.id);
   if(i>=0&&S.slip[i].side==b.dataset.s)S.slip.splice(i,1);else if(i>=0)S.slip[i].side=b.dataset.s;else if(S.slip.length<10)S.slip.push({id:b.dataset.id,side:b.dataset.s});render();return}
  if(b.dataset.rm){S.slip=S.slip.filter(l=>l.id!=b.dataset.rm);render();return}
- if(b.dataset.m){S.mode=b.dataset.m;render();return}
- if(b.dataset.st){S.stake=+b.dataset.st;render();return}
  if(b.dataset.lg){S.lg=b.dataset.lg;S.game="";render();return}
  if(b.dataset.g!=null){S.game=S.game==b.dataset.g?"":b.dataset.g;render();if(S.game)$("#board").scrollIntoView({behavior:"smooth",block:"start"});return}
  if(b.id=="ogonly"){S.og=!S.og;render();return}
- if(b.id=="lock"){const q=quote();if(q.risk>S.bal||!q.risk)return;
-  const legs=S.slip.filter(l=>byId(l.id)).map(l=>{const p=byId(l.id);return{id:l.id,name:p.name,stat:p.stat,line:p.line,side:l.side,odds:legOdds(l),proj:p.proj,res:null}});
-  S.tickets.push({id:Date.now(),mode:S.mode,stake:+S.stake,risk:q.risk,win:q.win,legs,status:"open"});S.bal-=q.risk;S.slip=[];render();return}
- if(b.dataset.play){const t=S.tickets.find(t=>t.id==b.dataset.play);if(!t||t.status!="open")return;
-  t.legs.forEach(l=>{l.res=sim(l);l.hit=l.side=="over"?l.res>l.line:l.res<l.line});
-  t.paid=t.mode=="parlay"?(t.legs.every(l=>l.hit)?t.win:0):t.legs.reduce((a,l)=>a+(l.hit?t.stake*dec(l.odds):0),0);
-  t.status=t.paid>0?"won":"lost";S.bal+=t.paid;render();rTickets(t.id);return}
- if(b.id=="reset"){Object.assign(S,{bal:10000,slip:[],tickets:[]});render();return}
+ if(b.id=="lock"){const legs=curLegs();if(!legs.length)return;S.tickets.push({id:Date.now(),legs});S.slip=[];render();return}
+ if(b.id=="copyp"||b.dataset.cp){const legs=b.dataset.cp?S.tickets.find(t=>t.id==b.dataset.cp)?.legs:curLegs();if(!legs?.length)return;const txt="OG Player Props picks\n"+pickText(legs);
+  try{await navigator.clipboard.writeText(txt);b.textContent="Copied"}catch(err){b.textContent="Copy blocked";const m=$("#pmsg");if(m)m.textContent=txt}setTimeout(()=>{if(b.isConnected)b.textContent=b.dataset.cp?"Copy card":"COPY"},2500);return}
+ if(b.dataset.del){S.tickets=S.tickets.filter(t=>String(t.id)!=b.dataset.del);render();return}
  if(b.id=="sbgo"){$("#slip").scrollIntoView({behavior:"smooth"});return}
  if(b.id=="upd"){b.disabled=true;b.classList.add("spin");$("#updt").textContent="Updating…";let m="";
   try{await fetchLive();m="Updated";const k=(()=>{try{return localStorage.getItem("ogpp-oak")}catch(e){return""}})();if(k){try{$("#omsg").textContent=await loadBook(k)}catch(err){$("#omsg").textContent=err.message||"Couldn't reach The Odds API."}}}
@@ -664,11 +653,10 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("input",e=>{
  if(e.target.id=="q"){S.q=e.target.value;rBoard();save()}
- if(e.target.id=="stake"){S.stake=e.target.value.replace(/\D/g,"").slice(0,7);const pos=e.target.selectionStart;rTicket();save();const n=$("#stake");n.focus();n.setSelectionRange(pos,pos)}
 });
 $("#sort").addEventListener("change",e=>{S.sort=e.target.value;rBoard();save()});
 
-const start=d=>{if(d&&d.tickets)Object.assign(S,d);$("#q").value=S.q;$("#sort").value=S.sort;try{$("#oak").value=localStorage.getItem("ogpp-oak")||""}catch(e){}
+const start=d=>{if(d&&d.tickets)Object.assign(S,d);S.tickets=(S.tickets||[]).filter(t=>t.legs&&t.stake==null);$("#q").value=S.q;$("#sort").value=S.sort;try{$("#oak").value=localStorage.getItem("ogpp-oak")||""}catch(e){}
  scene();GM=GAMES;rebuild();gate();
  fetchLive().then(()=>setInterval(()=>fetchLive().catch(()=>{}),60000)).catch(()=>{})};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
