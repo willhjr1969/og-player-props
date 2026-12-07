@@ -417,6 +417,7 @@ async function fetchLive(){
  const ok=res.filter(r=>r.status=="fulfilled").map(r=>r.value);if(!ok.length)throw new Error("no feed");
  const tm={...TEAMS},gm=[],pl=[];
  for(const [lg,d] of ok)for(const e of d.events||[]){try{
+  if(Math.abs(new Date(e.date)-Date.now())>36e5*20)continue;
   const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
   for(const x of [h,a]){const t=x.team;tm[(COLL(lg)?lg+"|":"")+t.abbreviation]=[t.displayName,"#"+(t.color||"333333"),"#"+(t.alternateColor||"d4af37"),x.records?.[0]?.summary||""]}
   const o=c.odds?.[0]||{},det=String(o.details||""),m=det.match(/^(\S+)\s+([+-]?\d+(\.\d+)?)/),ml=lg=="NHL";
