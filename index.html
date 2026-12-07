@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OG Player Props</title>
-<meta name="claude:search" content="A black and gold player props app for over/under picks on tonight's NBA, NFL and NHL games. Browse real games and players with model lines, projections, probability curves and edges, build a parlay or straight bets on a gold-framed ticket with demo points, and play tickets out. Pulls live ESPN scores when hosted outside Claude has an Update button, and takes a free Odds API key for sportsbook lines. Similar to a premium sportsbook or pick'em app.">
+<meta name="claude:search" content="A black and gold player props app for over/under picks on tonight's NBA, NFL, NHL, college basketball and college football games. Browse real games and players with model lines, projections, probability curves and edges, build a parlay or straight bets on a gold-framed ticket with demo points, and play tickets out. Pulls live ESPN scores when hosted outside Claude has an Update button, and takes a free Odds API key for sportsbook lines. Similar to a premium sportsbook or pick'em app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -191,7 +191,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
  <svg class="scene" id="scene" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
  <div class="in">
   <h1 class="d gold" id="htitle">Monday night board</h1>
-  <p id="hsub">Over or under on tonight's NBA, NFL and NHL players. Every line comes with a projection, a probability curve and the edge our model sees.</p>
+  <p id="hsub">Over or under on tonight's NBA, NFL, NHL and college players. Every line comes with a projection, a probability curve and the edge our model sees.</p>
   <div class="figs" id="figs"></div>
  </div>
  <div class="tick" aria-label="Scores and start times"><div class="trk" id="trk"></div></div>
@@ -230,7 +230,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
 {
 /* ---------- snapshot: ESPN scoreboard, Mon Dec 7 2026, 1:40 PM CT ---------- */
 const SNAP_AT="2026-12-07T19:40:00Z";
-const TEAMS={IND:["Indiana Pacers","#0c2340","#ffd520","8-14"],MIA:["Miami Heat","#98002e","#000000","14-7"],TOR:["Toronto Raptors","#d91244","#000000","8-13"],CHA:["Charlotte Hornets","#008ca8","#1d1060","5-15"],CHI:["Chicago Bulls","#ce1141","#000000","8-13"],BKN:["Brooklyn Nets","#1b1b1b","#ffffff","6-15"],NO:["New Orleans Pelicans","#0a2240","#b4975a","7-16"],GS:["Golden State Warriors","#fdb927","#1d428a","11-10"],SEA:["Seattle Seahawks","#002a5c","#69be28","6-5"],DAL:["Dallas Cowboys","#041e42","#b0b7bc","5-7"],NYI:["New York Islanders","#00529b","#f47d31","14-10-5"],COL:["Colorado Avalanche","#860038","#005ea3","19-7-3"],TB:["Tampa Bay Lightning","#003e7e","#ffffff","17-9-2"],CBJ:["Columbus Blue Jackets","#002d62","#e31937","12-14-1"],NYR:["New York Rangers","#0056ae","#e51937","15-12-2"],NJ:["New Jersey Devils","#e30b2b","#000000","22-8-0"],VAN:["Vancouver Canucks","#003e7e","#008752","6-24-2"],WSH:["Washington Capitals","#d71830","#0b1f41","14-13-0"]};
+const TEAMS={IND:["Indiana Pacers","#0c2340","#ffd520","8-14"],MIA:["Miami Heat","#98002e","#000000","14-7"],TOR:["Toronto Raptors","#d91244","#000000","8-13"],CHA:["Charlotte Hornets","#008ca8","#1d1060","5-15"],CHI:["Chicago Bulls","#ce1141","#000000","8-13"],BKN:["Brooklyn Nets","#1b1b1b","#ffffff","6-15"],NO:["New Orleans Pelicans","#0a2240","#b4975a","7-16"],GS:["Golden State Warriors","#fdb927","#1d428a","11-10"],SEA:["Seattle Seahawks","#002a5c","#69be28","6-5"],DAL:["Dallas Cowboys","#041e42","#b0b7bc","5-7"],NYI:["New York Islanders","#00529b","#f47d31","14-10-5"],COL:["Colorado Avalanche","#860038","#005ea3","19-7-3"],TB:["Tampa Bay Lightning","#003e7e","#ffffff","17-9-2"],CBJ:["Columbus Blue Jackets","#002d62","#e31937","12-14-1"],NYR:["New York Rangers","#0056ae","#e51937","15-12-2"],NJ:["New Jersey Devils","#e30b2b","#000000","22-8-0"],VAN:["Vancouver Canucks","#003e7e","#008752","6-24-2"],WSH:["Washington Capitals","#d71830","#0b1f41","14-13-0"],"NCAAB|IOWA":["Iowa Hawkeyes","#231f20","#fcd116","6-2"],"NCAAB|IU":["Indiana Hoosiers","#970310","#ffffff","10-0"],"NCAAB|MISS":["Ole Miss Rebels","#13294b","#cf142b","7-1"],"NCAAB|W&M":["William & Mary Tribe","#115740","#f0b323","7-3"]};
 const GAMES=[
 ["NHL","COL","NYI","2026-12-07T18:00:00Z","in","2nd 19:57",0,0,"COL",-155,6.5,"ML"],
 ["NHL","CBJ","TB","2026-12-08T00:00:00Z","pre","",0,0,"TB",-155,5.5,"ML"],
@@ -239,6 +239,8 @@ const GAMES=[
 ["NBA","CHA","TOR","2026-12-08T00:30:00Z","pre","",0,0,"TOR",6.5,208.5],
 ["NBA","BKN","CHI","2026-12-08T01:00:00Z","pre","",0,0,"CHI",3.5,230.5],
 ["NBA","GS","NO","2026-12-08T01:00:00Z","pre","",0,0,"GS",3.5,231.5],
+["NCAAB","IU","IOWA","2026-12-08T00:00:00Z","pre","",0,0,"IOWA",2.5,139.5],
+["NCAAB","W&M","MISS","2026-12-08T01:00:00Z","pre","",0,0,"MISS",21.5,157.5],
 ["NFL","DAL","SEA","2026-12-08T01:15:00Z","pre","",0,0,"SEA",6,51.5],
 ["NHL","WSH","VAN","2026-12-08T02:00:00Z","pre","",0,0,"WSH",-285,6.5,"ML"]
 ].map(a=>({lg:a[0],away:a[1],home:a[2],date:a[3],state:a[4],detail:a[5],as:a[6],hs:a[7],fav:a[8],sp:a[9],tot:a[10],ml:a[11]=="ML"}));
@@ -252,6 +254,8 @@ const PLAYERS=[
 ["NBA","Julius Randle","F","BKN","PTS",21.9],["NBA","Julius Randle","F","BKN","PRA",32.4],["NBA","Day'Ron Sharpe","C","BKN","REB",7.4],
 ["NBA","Zion Williamson","F","NO","PTS",22.5],["NBA","Derik Queen","C","NO","REB",7.3],["NBA","Jeremiah Fears","G","NO","AST",5.7],
 ["NBA","Yaxel Lendeborg","F","GS","PTS",19.4],["NBA","Yaxel Lendeborg","F","GS","REB",7.4],["NBA","Draymond Green","F","GS","AST",5.8],
+["NCAAB","Cooper Koch","F","IOWA","PTS",13.25],["NCAAB","Cooper Koch","F","IOWA","REB",5.875],["NCAAB","Trevin Jirak","C","IOWA","AST",4.0],["NCAAB","Markus Burton","G","IU","PTS",13.2],["NCAAB","Markus Burton","G","IU","AST",4.3],["NCAAB","Samet Yigitoglu","C","IU","REB",7.3],
+["NCAAB","Adam Clark","G","MISS","PTS",16.75],["NCAAB","Adam Clark","G","MISS","AST",4.375],["NCAAB","Santiago Trouet","F","MISS","REB",6.125],["NCAAB","Brian Carter Jr.","F","W&M","PTS",14.9],["NCAAB","Brian Carter Jr.","F","W&M","AST",4.3],["NCAAB","ZZ Clark","G","W&M","REB",4.2],
 ["NFL","Dak Prescott","QB","DAL","PYD",3340/12],["NFL","Dak Prescott","QB","DAL","PTD",27/12],["NFL","Javonte Williams","RB","DAL","RYD",860/12],["NFL","CeeDee Lamb","WR","DAL","RECYD",1242/12],["NFL","CeeDee Lamb","WR","DAL","REC",95/12],
 ["NFL","Jaxon Smith-Njigba","WR","SEA","RECYD",1345/11],["NFL","Jaxon Smith-Njigba","WR","SEA","REC",86/11],["NFL","Emanuel Wilson","RB","SEA","RYD",403/11],
 ["NHL","Artturi Lehkonen","LW","COL","P",30/29],["NHL","Artturi Lehkonen","LW","COL","G",20/29],["NHL","Cale Makar","D","COL","A",22/29],["NHL","Matthew Schaefer","D","NYI","P",26/29],["NHL","Simon Holmstrom","RW","NYI","G",11/29],
@@ -278,7 +282,7 @@ const LBL={PTS:"Points",REB:"Rebounds",AST:"Assists",PRA:"Pts + Reb + Ast",PYD:"
 const SD={PTS:.3,REB:.38,AST:.42,PRA:.25,PYD:.25,RYD:.45,RECYD:.5,REC:.38};
 const POIS=s=>!SD[s];
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-const T=a=>{const t=TM[a]||[a,"#333333","#d4af37",""];return{name:t[0],c1:t[1],c2:t[2],rec:t[3]}};
+const T=(a,lg)=>{const t=TM[lg+"|"+a]||TM[a]||[a,"#333333","#d4af37",""];return{name:t[0],c1:t[1],c2:t[2],rec:t[3]}};
 
 /* ---------- model ---------- */
 let TM={...TEAMS},GM=[],PR=[],FEED="snap",FEEDAT=SNAP_AT,BOOK=0;
@@ -288,8 +292,8 @@ function implied(g,team){
  return g.tot/2+(isFav?1:-1)*g.sp/2}
 function factor(p,g){
  const imp=implied(g,p.team),fav=g.fav==p.team,s=p.stat;
- if(p.lg=="NBA"){let f=s=="REB"?(g.tot/230)**.25:(imp/115)**.45;if(fav&&g.sp>=6.5&&s!="REB")f*=.985;return f}
- if(p.lg=="NFL"){if(s=="RYD")return (imp/22.5)**.25*(fav?1.02:.97);let f=(imp/22.5)**.3;if(g.sp>=3)f*=fav?.98:1.02;return f}
+ if(p.lg=="NBA"||p.lg=="NCAAB"){const nb=p.lg=="NBA",ti=nb?115:72,tt=nb?230:144;let f=s=="REB"?(g.tot/tt)**.25:(imp/ti)**.45;if(fav&&g.sp>=6.5&&s!="REB")f*=.985-Math.max(0,g.sp-10)*.004;return Math.max(.85,f)}
+ if(p.lg=="NFL"||p.lg=="NCAAF"){const tb=p.lg=="NFL"?22.5:28;if(s=="RYD")return (imp/tb)**.25*(fav?1.02:.97);let f=(imp/tb)**.3;if(g.sp>=3)f*=fav?.98:1.02;return f}
  return (imp/3.05)**.7}
 function lineFor(p){if(POIS(p.stat))return p.stat=="PTD"?1.5:.5;let l=Math.round(p.avg*2)/2;if(l%1==0)l-=.5;return l}
 function pOver(stat,mean,line){return POIS(stat)?1-pcdf(Math.floor(line),mean):1-ncdf(line,mean,Math.max(.8,line*SD[stat]))}
@@ -309,12 +313,12 @@ let PLAYERS_NOW=PLAYERS;
 
 /* ---------- pictures ---------- */
 let gid=0;
-function avatar(name,team,big){
- const t=T(team),i=++gid,ini=name.split(" ").map(w=>w[0]).filter(c=>/[A-Za-z]/.test(c)).slice(0,2).join(""),txt=lum(t.c1)>.45?"#111":"#fff";
+function avatar(name,team,big,lg){
+ const t=T(team,lg),i=++gid,ini=name.split(" ").map(w=>w[0]).filter(c=>/[A-Za-z]/.test(c)).slice(0,2).join(""),txt=lum(t.c1)>.45?"#111":"#fff";
  const vb=big?"0 0 118 170":"0 0 52 52";
  if(big)return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.c1}"/><stop offset="1" stop-color="#0a0907"/></linearGradient><linearGradient id="r${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3dc95" stop-opacity=".0"/><stop offset="1" stop-color="#f3dc95" stop-opacity=".9"/></linearGradient></defs><rect width="118" height="170" fill="url(#a${i})"/><g opacity=".14" fill="${t.c2}">${[0,1,2,3,4,5].map(k=>`<rect x="${-40+k*28}" y="-10" width="9" height="220" transform="rotate(24 59 85)"/>`).join("")}</g><path d="M6 170c2-34 18-50 53-52 35 2 51 18 53 52z" fill="${t.c1}" stroke="${t.c2}" stroke-width="3"/><path d="M45 119l14 16 14-16" fill="none" stroke="${t.c2}" stroke-width="4"/><text x="59" y="162" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="22" fill="${txt}">${esc(ini)}</text><rect x="51" y="96" width="16" height="22" rx="5" fill="#16130e"/><ellipse cx="59" cy="76" rx="22" ry="26" fill="#16130e"/><path d="M78 62a22 26 0 0 1 0 30" fill="none" stroke="url(#r${i})" stroke-width="3" stroke-linecap="round"/><path d="M40 112c-4 2 4 8 19 8s23-6 19-8" fill="none" stroke="#f3dc95" stroke-opacity=".35" stroke-width="2"/></svg>`;
  return `<svg viewBox="${vb}" aria-hidden="true"><defs><linearGradient id="a${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.c1}"/><stop offset="1" stop-color="#0a0907"/></linearGradient><clipPath id="c${i}"><circle cx="26" cy="26" r="24"/></clipPath></defs><circle cx="26" cy="26" r="25" fill="url(#a${i})" stroke="#d4af37" stroke-width="1.5"/><g clip-path="url(#c${i})"><path d="M5 54c1-13 8-19 21-20 13 1 20 7 21 20z" fill="${t.c1}" stroke="${t.c2}" stroke-width="2"/><text x="26" y="50" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="9" fill="${txt}">${esc(ini)}</text><rect x="22.5" y="26" width="7" height="9" rx="2" fill="#16130e"/><ellipse cx="26" cy="20" rx="9" ry="10.5" fill="#16130e"/><path d="M33.5 14.5a9 10.5 0 0 1 0 11" fill="none" stroke="#f3dc95" stroke-width="1.6" stroke-linecap="round"/></g></svg>`}
-function badge(a,sz=36){const t=T(a),i=++gid,txt=lum(t.c1)>.45?"#111":"#fff";
+function badge(a,sz=36,lg){const t=T(a,lg),i=++gid,txt=lum(t.c1)>.45?"#111":"#fff";
  return `<svg width="${sz}" height="${sz}" viewBox="0 0 36 40" aria-hidden="true"><defs><clipPath id="b${i}"><path d="M18 2l14 5v12c0 9-6 16-14 19C10 35 4 28 4 19V7z"/></clipPath></defs><path d="M18 2l14 5v12c0 9-6 16-14 19C10 35 4 28 4 19V7z" fill="${t.c1}"/><g clip-path="url(#b${i})"><path d="M-2 30L40 8v7L-2 37z" fill="${t.c2}" opacity=".85"/></g><path d="M18 2l14 5v12c0 9-6 16-14 19C10 35 4 28 4 19V7z" fill="none" stroke="#d4af37" stroke-width="1.4"/><text x="18" y="${a.length>2?22.5:23.5}" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="${a.length>2?10.5:12.5}" fill="${txt}" paint-order="stroke" stroke="${t.c1}" stroke-width="2.5">${esc(a)}</text></svg>`}
 function curve(p){
  const W=132,H=52,pad=3,base=H-12;
@@ -349,26 +353,26 @@ function rHero(){
  const open=PR.filter(p=>!p.lock),best=open.slice().sort((a,b)=>b.edge-a.edge)[0],live=GM.filter(g=>g.state=="in").length;
  const lgs=[...new Set(GM.map(g=>g.lg))];
  $("#figs").innerHTML=[[GM.length,`games · ${live?live+" live now":lgs.join(", ")}`],[PR.length,"player lines"],[open.filter(p=>p.edge>=4).length,"OG picks open"],[best?"+"+best.edge.toFixed(1)+"%":"–",best?"best edge · "+best.name.split(" ").slice(-1)[0]:"best edge"] ].map(f=>`<div><b class="n gold">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
- const items=GM.map(g=>`<span class="ti">${badge(g.away,22)}${esc(g.away)} ${g.state!="pre"?`<em class="n">${g.as}</em>`:""} <span style="color:var(--dim)">at</span> ${badge(g.home,22)}${esc(g.home)} ${g.state!="pre"?`<em class="n">${g.hs}</em>`:""} <span class="${g.state=="in"?"lv":""}">${esc(gstat(g))}</span> <span style="color:var(--dim)">${esc(spTxt(g))} · O/U ${g.tot}</span></span>`).join("");
+ const items=GM.map(g=>`<span class="ti">${badge(g.away,22,g.lg)}${esc(g.away)} ${g.state!="pre"?`<em class="n">${g.as}</em>`:""} <span style="color:var(--dim)">at</span> ${badge(g.home,22,g.lg)}${esc(g.home)} ${g.state!="pre"?`<em class="n">${g.hs}</em>`:""} <span class="${g.state=="in"?"lv":""}">${esc(gstat(g))}</span> <span style="color:var(--dim)">${esc(spTxt(g))} · O/U ${g.tot}</span></span>`).join("");
  $("#trk").innerHTML=items+items;
 }
 function rRail(){
- $("#rail").innerHTML=GM.map(g=>{const k=gkey(g),tm=(a,sc)=>{const t=T(a);return`<div class="tm">${badge(a)}<div><b>${esc(t.name)}</b><small>${esc(t.rec)}</small></div>${g.state!="pre"?`<span class="sc n">${sc}</span>`:""}</div>`};
+ $("#rail").innerHTML=GM.map(g=>{const k=gkey(g),tm=(a,sc)=>{const t=T(a,g.lg);return`<div class="tm">${badge(a,36,g.lg)}<div><b>${esc(t.name)}</b><small>${esc(t.rec)}</small></div>${g.state!="pre"?`<span class="sc n">${sc}</span>`:""}</div>`};
   return`<button class="gc" data-g="${esc(k)}" aria-pressed="${S.game==k}"><header><span>${esc(g.lg)}</span><span class="${g.state=="in"?"lv":""}">${esc(gstat(g))}</span></header>${tm(g.away,g.as)}${tm(g.home,g.hs)}<div class="gl"><span>${g.ml?"Moneyline":"Spread"} <b class="n">${esc(spTxt(g))}</b></span><span>Total <b class="n">${g.tot}</b></span></div></button>`}).join("")}
 function rFeat(){
  const top=PR.filter(p=>!p.lock).sort((a,b)=>b.edge-a.edge).slice(0,3);
- $("#feat").innerHTML=top.length?top.map(p=>{const sel=S.slip.find(l=>l.id==p.id&&l.side==p.side);return`<article class="fc"><div class="pic">${avatar(p.name,p.team,1)}</div><div class="body"><div class="fw"><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(T(p.team).name)}</div><h3 class="d">${esc(p.name)}</h3><div class="fl"><em>${p.side=="over"?"Over":"Under"} ${p.line}</em> ${esc(LBL[p.stat])} <span class="n" style="color:var(--mute)">${am(p.side=="over"?p.over:p.under)}</span></div><div style="font-size:13px;color:var(--mute)">Projection <b style="color:var(--ink)" class="n">${p.proj.toFixed(1)}</b> vs season ${p.avg.toFixed(1)} · ${Math.round((p.side=="over"?p.po:1-p.po)*100)}% to hit</div><div class="row2"><span class="edge">+${p.edge.toFixed(1)}% edge</span><button class="pk${p.side=="under"?" u":""}" style="min-height:40px;padding:0 14px" data-id="${esc(p.id)}" data-s="${p.side}" aria-pressed="${!!sel}"><b>${sel?"On ticket":"Add to ticket"}</b></button></div></div></article>`}).join(""):`<div class="empty">All of tonight's games have started. New lines appear with the next slate.</div>`}
+ $("#feat").innerHTML=top.length?top.map(p=>{const sel=S.slip.find(l=>l.id==p.id&&l.side==p.side);return`<article class="fc"><div class="pic">${avatar(p.name,p.team,1,p.lg)}</div><div class="body"><div class="fw"><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(T(p.team,p.lg).name)}</div><h3 class="d">${esc(p.name)}</h3><div class="fl"><em>${p.side=="over"?"Over":"Under"} ${p.line}</em> ${esc(LBL[p.stat])} <span class="n" style="color:var(--mute)">${am(p.side=="over"?p.over:p.under)}</span></div><div style="font-size:13px;color:var(--mute)">Projection <b style="color:var(--ink)" class="n">${p.proj.toFixed(1)}</b> vs season ${p.avg.toFixed(1)} · ${Math.round((p.side=="over"?p.po:1-p.po)*100)}% to hit</div><div class="row2"><span class="edge">+${p.edge.toFixed(1)}% edge</span><button class="pk${p.side=="under"?" u":""}" style="min-height:40px;padding:0 14px" data-id="${esc(p.id)}" data-s="${p.side}" aria-pressed="${!!sel}"><b>${sel?"On ticket":"Add to ticket"}</b></button></div></div></article>`}).join(""):`<div class="empty">All of tonight's games have started. New lines appear with the next slate.</div>`}
 function rBoard(){
  const lgs=["All",...new Set(GM.map(g=>g.lg))];
  $("#lgs").innerHTML=lgs.map(l=>`<button data-lg="${esc(l)}" aria-pressed="${S.lg==l}">${esc(l)}</button>`).join("");
  $("#ogonly").setAttribute("aria-pressed",S.og);
  const q=S.q.trim().toLowerCase();
- let rows=PR.filter(p=>(S.lg=="All"||p.lg==S.lg)&&(!S.game||gkey(p.g)==S.game)&&(!S.og||(p.edge>=4&&!p.lock))&&(!q||(p.name+" "+p.team+" "+T(p.team).name+" "+p.opp+" "+LBL[p.stat]).toLowerCase().includes(q)));
+ let rows=PR.filter(p=>(S.lg=="All"||p.lg==S.lg)&&(!S.game||gkey(p.g)==S.game)&&(!S.og||(p.edge>=4&&!p.lock))&&(!q||(p.name+" "+p.team+" "+T(p.team,p.lg).name+" "+p.opp+" "+LBL[p.stat]).toLowerCase().includes(q)));
  rows.sort(S.sort=="time"?(a,b)=>a.g.date.localeCompare(b.g.date)||b.edge-a.edge:S.sort=="name"?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(a.lock-b.lock)||b.edge-a.edge);
  $("#cnt").textContent=`${rows.length} of ${PR.length} lines`;
  if(!rows.length){$("#board").innerHTML=`<div class="empty">No lines match. Try another league, clear the search or turn off OG picks only.</div>`;return}
  $("#board").innerHTML=rows.map(p=>{const sel=S.slip.find(l=>l.id==p.id),pc=Math.round((p.side=="over"?p.po:1-p.po)*100),fair=pToAm(p.side=="over"?p.po:1-p.po);
-  return`<article class="r${sel?" on":""}${p.lock?" lock":""}"><div class="who">${avatar(p.name,p.team)}<div><b>${esc(p.name)}</b><small><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(p.team)} ${p.g.home==p.team?"vs":"at"} ${esc(p.opp)}</small><small>${esc(gstat(p.g))} · ${esc(spTxt(p.g))} · O/U ${p.g.tot}</small></div></div>
+  return`<article class="r${sel?" on":""}${p.lock?" lock":""}"><div class="who">${avatar(p.name,p.team,0,p.lg)}<div><b>${esc(p.name)}</b><small><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(p.team)} ${p.g.home==p.team?"vs":"at"} ${esc(p.opp)}</small><small>${esc(gstat(p.g))} · ${esc(spTxt(p.g))} · O/U ${p.g.tot}</small></div></div>
   <div class="ln"><div class="d n">${p.line}</div><small>${esc(LBL[p.stat])}</small>${p.book?`<small style="color:var(--g)">Book line</small>`:""}</div>
   <div class="cv">${curve(p)}</div>
   <div class="md">Season <b class="n">${p.avg.toFixed(1)}</b> · Proj <b class="n">${p.proj.toFixed(1)}</b><br>Model <b>${pc}% ${p.side}</b> · fair <span class="n">${am(fair)}</span><br>${p.edge>=4?`<span class="og">OG pick · +${p.edge.toFixed(1)}% edge</span>`:`Edge <span class="n">+${p.edge.toFixed(1)}%</span>`}</div>
@@ -380,7 +384,7 @@ function rTicket(){
  const legs=S.slip.filter(l=>byId(l.id)),q=quote(),n=legs.length,names=legs.map(l=>byId(l.id).name),dup=names.some((x,i)=>names.indexOf(x)!=i),min=S.mode=="parlay"?2:1,ok=n>=min&&q.risk>0&&q.risk<=S.bal;
  const hit=S.mode=="parlay"&&n?legs.reduce((a,l)=>{const p=byId(l.id);return a*(l.side=="over"?p.po:1-p.po)},1):0;
  $("#ticket").innerHTML=`<h2 class="d gold">Ticket</h2><div class="tsub"><span>${n} ${n==1?"pick":"picks"}</span><span>${S.mode=="parlay"&&n>1?"Model hit chance "+Math.round(hit*100)+"%":"Demo points"}</span></div>
- ${n?legs.map(l=>{const p=byId(l.id);return`<div class="leg">${avatar(p.name,p.team)}<div><b>${esc(p.name)}</b><small>${l.side=="over"?"Over":"Under"} ${p.line} ${esc(LBL[p.stat])}</small></div><span class="n" style="font-weight:700">${am(legOdds(l))}</span><button class="x" data-rm="${esc(l.id)}" aria-label="Remove ${esc(p.name)}">×</button></div>`}).join(""):`<p style="margin:14px 0;color:var(--mute)">Tap Over or Under on any line to add it here. Parlays need two or more picks.</p>`}
+ ${n?legs.map(l=>{const p=byId(l.id);return`<div class="leg">${avatar(p.name,p.team,0,p.lg)}<div><b>${esc(p.name)}</b><small>${l.side=="over"?"Over":"Under"} ${p.line} ${esc(LBL[p.stat])}</small></div><span class="n" style="font-weight:700">${am(legOdds(l))}</span><button class="x" data-rm="${esc(l.id)}" aria-label="Remove ${esc(p.name)}">×</button></div>`}).join(""):`<p style="margin:14px 0;color:var(--mute)">Tap Over or Under on any line to add it here. Parlays need two or more picks.</p>`}
  ${dup&&S.mode=="parlay"?`<div class="warn">Two legs on the same player move together, so most books limit these parlays.</div>`:""}
  <div class="mode"><button data-m="parlay" aria-pressed="${S.mode=="parlay"}">Parlay</button><button data-m="straight" aria-pressed="${S.mode=="straight"}">Straight bets</button></div>
  <div class="stk"><label for="stake">${S.mode=="parlay"?"Stake":"Stake per pick"}</label><input id="stake" inputmode="numeric" value="${esc(S.stake)}">${[50,100,250,500].map(v=>`<button data-st="${v}">${v}</button>`).join("")}</div>
@@ -400,12 +404,13 @@ function rFeed(){
  $("#feedtxt").textContent=live?`Live · updated ${at}`:`ESPN snapshot · ${at}`;
  $("#feedinfo").textContent=live?`Connected to ESPN's free public scoreboard. Scores, game status, spreads and totals refresh every 60 seconds, and lines rebuild from the latest season stats.${BOOK?` ${BOOK} lines are real sportsbook numbers from The Odds API.`:""}`:`This copy runs on an ESPN snapshot from ${at} on Monday, because Claude-hosted pages can't call outside sites. Opened from any normal web host, the same file switches to live ESPN data on its own and refreshes every 60 seconds.`;
  $("#oload").disabled=!live;$("#rf").disabled=!live;
- $("#srcnote").textContent=`Players, averages, spreads and totals: ESPN${live?"":" snapshot"}. ${BOOK?"Book lines: The Odds API. ":""}Other lines are OG model lines, not sportsbook numbers. NFL and NHL averages are season totals divided by games played.`}
+ $("#srcnote").textContent=`Players, averages, spreads and totals: ESPN${live?"":" snapshot"}. ${BOOK?"Book lines: The Odds API. ":""}Other lines are OG model lines, not sportsbook numbers. Football and hockey averages are season totals divided by games played. College football lines appear automatically on game days.`}
 function render(){$("#bal").textContent=fmt(S.bal);rHero();rRail();rFeat();rBoard();rTicket();rTickets();rFeed();save()}
 function rebuild(){build();const ids=new Set(PR.filter(p=>!p.lock).map(p=>p.id));S.slip=S.slip.filter(l=>ids.has(l.id));render()}
 
 /* ---------- live ESPN feed (works when hosted outside Claude) ---------- */
-const PATHS={NBA:"basketball/nba",NFL:"football/nfl",NHL:"hockey/nhl"};
+const PATHS={NBA:"basketball/nba",NFL:"football/nfl",NHL:"hockey/nhl",NCAAB:"basketball/mens-college-basketball",NCAAF:"football/college-football"};
+const COLL=lg=>lg.startsWith("NCAA");
 const gpOf=r=>(r||"").split("-").reduce((a,b)=>a+(+b||0),0)||1;
 async function fetchLive(){
  const res=await Promise.allSettled(Object.entries(PATHS).map(([lg,p])=>fetch(`https://site.api.espn.com/apis/site/v2/sports/${p}/scoreboard`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>[lg,d])));
@@ -413,16 +418,16 @@ async function fetchLive(){
  const tm={...TEAMS},gm=[],pl=[];
  for(const [lg,d] of ok)for(const e of d.events||[]){try{
   const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=="home"),a=c.competitors.find(x=>x.homeAway=="away");
-  for(const x of [h,a]){const t=x.team;tm[t.abbreviation]=[t.displayName,"#"+(t.color||"333333"),"#"+(t.alternateColor||"d4af37"),x.records?.[0]?.summary||""]}
+  for(const x of [h,a]){const t=x.team;tm[(COLL(lg)?lg+"|":"")+t.abbreviation]=[t.displayName,"#"+(t.color||"333333"),"#"+(t.alternateColor||"d4af37"),x.records?.[0]?.summary||""]}
   const o=c.odds?.[0]||{},det=String(o.details||""),m=det.match(/^(\S+)\s+([+-]?\d+(\.\d+)?)/),ml=lg=="NHL";
-  let fav=h.team.abbreviation,sp=ml?-110:0;if(m){fav=m[1];sp=ml?+m[2]:Math.abs(+m[2])}
+  let fav=h.team.abbreviation,sp=ml?-110:0;if(/even|pk|pick/i.test(det))sp=0;if(m){fav=m[1];sp=ml?+m[2]:Math.abs(+m[2])}
   const st=c.status?.type||{};
-  gm.push({lg,away:a.team.abbreviation,home:h.team.abbreviation,date:e.date,state:st.state||"pre",detail:st.shortDetail||"",as:+a.score||0,hs:+h.score||0,fav,sp,tot:+o.overUnder||(lg=="NBA"?228:lg=="NFL"?44:6),ml});
+  gm.push({lg,away:a.team.abbreviation,home:h.team.abbreviation,date:e.date,state:st.state||"pre",detail:st.shortDetail||"",as:+a.score||0,hs:+h.score||0,fav,sp,tot:+o.overUnder||({NBA:228,NFL:44,NHL:6,NCAAB:144,NCAAF:55})[lg],ml});
   for(const x of [h,a]){const team=x.team.abbreviation,gp=gpOf(x.records?.[0]?.summary);
    for(const L of x.leaders||[]){const top=L.leaders?.[0];if(!top)continue;const nm=top.athlete?.displayName,pos=top.athlete?.position?.abbreviation||"",dv=String(top.displayValue||""),add=(stat,avg)=>pl.push({lg,name:nm,pos,team,stat,avg});
     const num=re=>{const k=dv.match(re);return k?+k[1].replace(/,/g,""):NaN};
-    if(lg=="NBA"){if(L.name=="pointsPerGame")add("PTS",+top.value);else if(L.name=="reboundsPerGame")add("REB",+top.value);else if(L.name=="assistsPerGame")add("AST",+top.value);else if(L.name=="rating"){const p=num(/([\d.]+) PPG/),r=num(/([\d.]+) RPG/),s=num(/([\d.]+) APG/);if(isFinite(p))add("PTS",p);if(isFinite(p+r+s))add("PRA",+(p+r+s).toFixed(1))}}
-    else if(lg=="NFL"){if(/passing/i.test(L.name)){add("PYD",num(/([\d,]+) YDS/)/gp);add("PTD",num(/(\d+) TD/)/gp)}else if(/rushing/i.test(L.name))add("RYD",num(/([\d,]+) YDS/)/gp);else if(/receiving/i.test(L.name)){add("RECYD",num(/([\d,]+) YDS/)/gp);add("REC",num(/(\d+) REC/)/gp)}}
+    if(lg=="NBA"||lg=="NCAAB"){if(L.name=="pointsPerGame")add("PTS",+top.value);else if(L.name=="reboundsPerGame")add("REB",+top.value);else if(L.name=="assistsPerGame")add("AST",+top.value);else if(L.name=="rating"){const p=num(/([\d.]+) PPG/),r=num(/([\d.]+) RPG/),s=num(/([\d.]+) APG/);if(isFinite(p))add("PTS",p);if(isFinite(p+r+s))add("PRA",+(p+r+s).toFixed(1))}}
+    else if(lg=="NFL"||lg=="NCAAF"){if(/passing/i.test(L.name)){add("PYD",num(/([\d,]+) YDS/)/gp);add("PTD",num(/(\d+) TD/)/gp)}else if(/rushing/i.test(L.name))add("RYD",num(/([\d,]+) YDS/)/gp);else if(/receiving/i.test(L.name)){add("RECYD",num(/([\d,]+) YDS/)/gp);add("REC",num(/(\d+) REC/)/gp)}}
     else{const v=+top.value/gp;if(L.name=="goals")add("G",v);else if(L.name=="assists")add("A",v);else if(L.name=="points")add("P",v)}}}
  }catch(err){}}
  if(!gm.length)throw new Error("no games");
@@ -431,8 +436,8 @@ async function fetchLive(){
  TM=tm;GM=gm;PLAYERS_NOW=pl.map(p=>keep.get((p.name+"|"+p.stat).toLowerCase())||p);FEED="live";FEEDAT=new Date().toISOString();rebuild()}
 
 /* ---------- The Odds API (free key) ---------- */
-const OSPORT={NBA:"basketball_nba",NFL:"americanfootball_nfl",NHL:"icehockey_nhl"};
-const OMK={NBA:{player_points:"PTS",player_rebounds:"REB",player_assists:"AST",player_points_rebounds_assists:"PRA"},NFL:{player_pass_yds:"PYD",player_pass_tds:"PTD",player_rush_yds:"RYD",player_reception_yds:"RECYD",player_receptions:"REC"},NHL:{player_points:"P",player_goals:"G",player_assists:"A"}};
+const OSPORT={NBA:"basketball_nba",NFL:"americanfootball_nfl",NHL:"icehockey_nhl",NCAAB:"basketball_ncaab",NCAAF:"americanfootball_ncaaf"};
+const OMK={NBA:{player_points:"PTS",player_rebounds:"REB",player_assists:"AST",player_points_rebounds_assists:"PRA"},NFL:{player_pass_yds:"PYD",player_pass_tds:"PTD",player_rush_yds:"RYD",player_reception_yds:"RECYD",player_receptions:"REC"},NHL:{player_points:"P",player_goals:"G",player_assists:"A"},NCAAB:{player_points:"PTS",player_rebounds:"REB",player_assists:"AST"},NCAAF:{player_pass_yds:"PYD",player_pass_tds:"PTD",player_rush_yds:"RYD",player_reception_yds:"RECYD",player_receptions:"REC"}};
 async function loadBook(key){
  let n=0,left="";const norm=s=>String(s).toLowerCase().replace(/[^a-z]/g,"");
  for(const lg of [...new Set(GM.filter(g=>g.state=="pre").map(g=>g.lg))]){
