@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
 
 <script>
 {
-/* ---------- snapshot: ESPN scoreboard, Mon Dec 7 2026, 2:40 PM ET ---------- */
+/* ---------- snapshot: ESPN scoreboard, Mon Dec 7 2026, 1:40 PM CT ---------- */
 const SNAP_AT="2026-12-07T19:40:00Z";
 const TEAMS={IND:["Indiana Pacers","#0c2340","#ffd520","8-14"],MIA:["Miami Heat","#98002e","#000000","14-7"],TOR:["Toronto Raptors","#d91244","#000000","8-13"],CHA:["Charlotte Hornets","#008ca8","#1d1060","5-15"],CHI:["Chicago Bulls","#ce1141","#000000","8-13"],BKN:["Brooklyn Nets","#1b1b1b","#ffffff","6-15"],NO:["New Orleans Pelicans","#0a2240","#b4975a","7-16"],GS:["Golden State Warriors","#fdb927","#1d428a","11-10"],SEA:["Seattle Seahawks","#002a5c","#69be28","6-5"],DAL:["Dallas Cowboys","#041e42","#b0b7bc","5-7"],NYI:["New York Islanders","#00529b","#f47d31","14-10-5"],COL:["Colorado Avalanche","#860038","#005ea3","19-7-3"],TB:["Tampa Bay Lightning","#003e7e","#ffffff","17-9-2"],CBJ:["Columbus Blue Jackets","#002d62","#e31937","12-14-1"],NYR:["New York Rangers","#0056ae","#e51937","15-12-2"],NJ:["New Jersey Devils","#e30b2b","#000000","22-8-0"],VAN:["Vancouver Canucks","#003e7e","#008752","6-24-2"],WSH:["Washington Capitals","#d71830","#0b1f41","14-13-0"]};
 const GAMES=[
@@ -273,7 +273,7 @@ const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152
 const ncdf=(x,m,s)=>.5*(1+erf((x-m)/(s*Math.SQRT2)));
 const pcdf=(k,l)=>{let p=Math.exp(-l),s=p;for(let i=1;i<=k;i++){p*=l/i;s+=p}return s};
 const ppmf=(k,l)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p};
-const ET=iso=>new Date(iso).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})+" ET";
+const ET=iso=>new Date(iso).toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT";
 const LBL={PTS:"Points",REB:"Rebounds",AST:"Assists",PRA:"Pts + Reb + Ast",PYD:"Passing yards",PTD:"Passing TDs",RYD:"Rushing yards",RECYD:"Receiving yards",REC:"Receptions",P:"Points",G:"Goals",A:"Assists"};
 const SD={PTS:.3,REB:.38,AST:.42,PRA:.25,PYD:.25,RYD:.45,RECYD:.5,REC:.38};
 const POIS=s=>!SD[s];
@@ -395,7 +395,7 @@ function rTickets(fresh){
   <ul>${t.legs.map(l=>`<li><span>${esc(l.name)} ${l.side=="over"?"O":"U"} ${l.line} ${esc(LBL[l.stat])}</span>${l.res==null?`<span class="n">${am(l.odds)}</span>`:`<span class="n ${l.hit?"w":"l"}">${l.res} ${l.hit?"✓":"✗"}</span>`}</li>`).join("")}</ul>
   ${done?`<div class="n" style="font-weight:700">${t.paid>0?"Collected "+fmt(t.paid):"No return"}</div>`:`<button class="play" data-play="${t.id}">Play it out · collect up to ${fmt(t.win)}</button>`}</div>`}).join("")}
 function rFeed(){
- const live=FEED=="live",at=new Date(FEEDAT).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})+" ET";
+ const live=FEED=="live",at=new Date(FEEDAT).toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT";
  $("#feedpill").classList.toggle("live",live);
  $("#feedtxt").textContent=live?`Live · updated ${at}`:`ESPN snapshot · ${at}`;
  $("#feedinfo").textContent=live?`Connected to ESPN's free public scoreboard. Scores, game status, spreads and totals refresh every 60 seconds, and lines rebuild from the latest season stats.${BOOK?` ${BOOK} lines are real sportsbook numbers from The Odds API.`:""}`:`This copy runs on an ESPN snapshot from ${at} on Monday, because Claude-hosted pages can't call outside sites. Opened from any normal web host, the same file switches to live ESPN data on its own and refreshes every 60 seconds.`;
