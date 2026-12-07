@@ -367,6 +367,7 @@ const ncdf=(x,m,s)=>.5*(1+erf((x-m)/(s*Math.SQRT2)));
 const pcdf=(k,l)=>{let p=Math.exp(-l),s=p;for(let i=1;i<=k;i++){p*=l/i;s+=p}return s};
 const ppmf=(k,l)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p};
 const CTt=iso=>new Date(iso).toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT";
+const LGN={NCAAB:"College Basketball",NCAAF:"College Football"};
 const LBL={PTS:"Points",REB:"Rebounds",AST:"Assists",PRA:"Pts + Reb + Ast",PYD:"Passing yards",PTD:"Passing TDs",RYD:"Rushing yards",RECYD:"Receiving yards",REC:"Receptions",P:"Points",G:"Goals",A:"Assists"};
 const SD={PTS:.3,REB:.38,AST:.42,PRA:.25,PYD:.25,RYD:.45,RECYD:.5,REC:.38};
 const POIS=s=>!SD[s];
@@ -459,13 +460,14 @@ function rFeat(){
  const top=PR.filter(p=>!p.lock).sort((a,b)=>b.edge-a.edge).slice(0,3);
  $("#feat").innerHTML=top.length?top.map(p=>{const sel=S.slip.find(l=>l.id==p.id&&l.side==p.side);return`<article class="fc"><div class="pic">${avatar(p.name,p.team,1,p.lg)}</div><div class="body"><div class="fw"><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(T(p.team,p.lg).name)}</div><h3 class="d">${esc(p.name)}</h3><div class="fl"><em>${p.side=="over"?"Over":"Under"} ${p.line}</em> ${esc(LBL[p.stat])} <span class="n" style="color:var(--mute)">${am(p.side=="over"?p.over:p.under)}</span></div><div style="font-size:13px;color:var(--mute)">Projection <b style="color:var(--ink)" class="n">${p.proj.toFixed(1)}</b> vs season ${p.avg.toFixed(1)} · ${Math.round((p.side=="over"?p.po:1-p.po)*100)}% to hit</div><div class="row2"><span class="edge">+${p.edge.toFixed(1)}% edge</span><button class="pk${p.side=="under"?" u":""}" style="min-height:40px;padding:0 14px" data-id="${esc(p.id)}" data-s="${p.side}" aria-pressed="${!!sel}"><b>${sel?"On ticket":"Add to ticket"}</b></button><button class="rsb" data-res="${esc(p.id)}">Research</button></div></div></article>`}).join(""):`<div class="empty">${GM.length?"All of today's games have started. New lines appear with the next slate.":"No games on today's schedule. Lines show up here on the next game day."}</div>`}
 function rBoard(){
- const lgs=["All",...new Set(GM.map(g=>g.lg))];
- $("#lgs").innerHTML=lgs.map(l=>`<button data-lg="${esc(l)}" aria-pressed="${S.lg==l}">${esc(l)}</button>`).join("");
+ const lgs=["All","NBA","NFL","NHL","NCAAB","NCAAF"];
+ $("#lgs").innerHTML=lgs.map(l=>`<button data-lg="${esc(l)}" aria-pressed="${S.lg==l}">${esc(LGN[l]||l)}</button>`).join("");
  $("#ogonly").setAttribute("aria-pressed",S.og);
  const q=S.q.trim().toLowerCase();
  let rows=PR.filter(p=>(S.lg=="All"||p.lg==S.lg)&&(!S.game||gkey(p.g)==S.game)&&(!S.og||(p.edge>=4&&!p.lock))&&(!q||(p.name+" "+p.team+" "+T(p.team,p.lg).name+" "+p.opp+" "+LBL[p.stat]).toLowerCase().includes(q)));
  rows.sort(S.sort=="time"?(a,b)=>a.g.date.localeCompare(b.g.date)||b.edge-a.edge:S.sort=="name"?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(a.lock-b.lock)||b.edge-a.edge);
  $("#cnt").textContent=`${rows.length} of ${PR.length} lines`;
+ if(!rows.length&&S.lg!="All"&&!GM.some(g=>g.lg==S.lg)){$("#board").innerHTML=`<div class="empty">No ${esc(LGN[S.lg]||S.lg)} games on today's schedule. Lines show up here automatically on the next game day.</div>`;return}
  if(!rows.length){$("#board").innerHTML=`<div class="empty">No lines match. Try another league, clear the search or turn off OG picks only.</div>`;return}
  $("#board").innerHTML=rows.map(p=>{const sel=S.slip.find(l=>l.id==p.id),pc=Math.round((p.side=="over"?p.po:1-p.po)*100),fair=pToAm(p.side=="over"?p.po:1-p.po);
   return`<article class="r${sel?" on":""}${p.lock?" lock":""}"><div class="who"><button class="av" data-res="${esc(p.id)}" aria-label="Research ${esc(p.name)}">${avatar(p.name,p.team,0,p.lg)}</button><div><b><button class="nm" data-res="${esc(p.id)}">${esc(p.name)}</button> <button class="rsb" data-res="${esc(p.id)}">Research</button></b><small><span class="lgt">${esc(p.lg)}</span>${esc(p.pos)} · ${esc(p.team)} ${p.g.home==p.team?"vs":"at"} ${esc(p.opp)}</small><small>${esc(gstat(p.g))} · ${esc(spTxt(p.g))} · O/U ${p.g.tot}</small></div></div>
@@ -509,6 +511,7 @@ async function fetchLive(){
  const today=ctDay(Date.now());
  const res=await Promise.allSettled(Object.entries(PATHS).map(([lg,p])=>fetch(`https://site.api.espn.com/apis/site/v2/sports/${p}/scoreboard?dates=${today.replace(/-/g,"")}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>[lg,d])));
  const ok=res.filter(r=>r.status=="fulfilled").map(r=>r.value);if(!ok.length)throw new Error("no feed");
+ const failed=Object.keys(PATHS).filter(lg=>!ok.some(v=>v[0]==lg));
  const tm={...TEAMS},gm=[],pl=[];
  for(const [lg,d] of ok)for(const e of d.events||[]){try{
   if(ctDay(e.date)!==today)continue;
@@ -527,6 +530,8 @@ async function fetchLive(){
  }catch(err){}}
  gm.sort((x,y)=>x.date.localeCompare(y.date));
  const keep=new Map(PLAYERS_NOW.filter(p=>p.bookLine!=null).map(p=>[(p.name+"|"+p.stat).toLowerCase(),p]));
+ if(ctDay(SNAP_AT)==today)for(const lg of failed){gm.push(...GAMES.filter(g=>g.lg==lg));pl.push(...PLAYERS.filter(p=>p.lg==lg))}
+ gm.sort((x,y)=>x.date.localeCompare(y.date));
  TM=tm;GM=gm;PLAYERS_NOW=pl.map(p=>keep.get((p.name+"|"+p.stat).toLowerCase())||p);FEED="live";FEEDAT=new Date().toISOString();rebuild()}
 
 /* ---------- The Odds API (free key) ---------- */
