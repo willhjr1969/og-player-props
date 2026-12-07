@@ -270,6 +270,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
  <div class="in">
   <h1 class="d gold" id="htitle">Monday night board</h1>
   <p id="hsub">Over or under on tonight's NBA, NFL, NHL and college players. Every line comes with a projection, a probability curve and the edge our model sees.</p>
+  <p id="hdate" style="font-weight:700;color:var(--g2)"></p>
   <div class="figs" id="figs"></div>
  </div>
  <div class="tick" aria-label="Scores and start times"><div class="trk" id="trk"></div></div>
@@ -366,7 +367,7 @@ const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152
 const ncdf=(x,m,s)=>.5*(1+erf((x-m)/(s*Math.SQRT2)));
 const pcdf=(k,l)=>{let p=Math.exp(-l),s=p;for(let i=1;i<=k;i++){p*=l/i;s+=p}return s};
 const ppmf=(k,l)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p};
-const ET=iso=>new Date(iso).toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT";
+const CTt=iso=>new Date(iso).toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT";
 const LBL={PTS:"Points",REB:"Rebounds",AST:"Assists",PRA:"Pts + Reb + Ast",PYD:"Passing yards",PTD:"Passing TDs",RYD:"Rushing yards",RECYD:"Receiving yards",REC:"Receptions",P:"Points",G:"Goals",A:"Assists"};
 const SD={PTS:.3,REB:.38,AST:.42,PRA:.25,PYD:.25,RYD:.45,RECYD:.5,REC:.38};
 const POIS=s=>!SD[s];
@@ -440,13 +441,14 @@ window.claude?.hot?.snapshot?.(()=>S);
 const byId=id=>PR.find(p=>p.id==id);
 const legOdds=l=>{const p=byId(l.id);return p?(l.side=="over"?p.over:p.under):l.odds||-110};
 const gkey=g=>g.away+"@"+g.home;
-const gstat=g=>g.state=="pre"?ET(g.date):g.state=="in"?"Live · "+g.detail:"Final";
+const gstat=g=>g.state=="pre"?CTt(g.date):g.state=="in"?"Live · "+g.detail:"Final";
 const spTxt=g=>g.ml?`${g.fav} ${am(g.sp)}`:`${g.fav} -${g.sp}`;
 
 /* ---------- render ---------- */
 function rHero(){
  const open=PR.filter(p=>!p.lock),best=open.slice().sort((a,b)=>b.edge-a.edge)[0],live=GM.filter(g=>g.state=="in").length;
  const lgs=[...new Set(GM.map(g=>g.lg))];
+ $("#hdate").textContent=new Date(GM[0]?.date||Date.now()).toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric"})+" · all times Central (CT)";
  $("#figs").innerHTML=[[GM.length,`games · ${live?live+" live now":lgs.join(", ")}`],[PR.length,"player lines"],[open.filter(p=>p.edge>=4).length,"OG picks open"],[best?"+"+best.edge.toFixed(1)+"%":"–",best?"best edge · "+best.name.split(" ").slice(-1)[0]:"best edge"] ].map(f=>`<div><b class="n gold">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
  const items=GM.map(g=>`<span class="ti">${badge(g.away,22,g.lg)}${esc(g.away)} ${g.state!="pre"?`<em class="n">${g.as}</em>`:""} <span style="color:var(--dim)">at</span> ${badge(g.home,22,g.lg)}${esc(g.home)} ${g.state!="pre"?`<em class="n">${g.hs}</em>`:""} <span class="${g.state=="in"?"lv":""}">${esc(gstat(g))}</span> <span style="color:var(--dim)">${esc(spTxt(g))} · O/U ${g.tot}</span></span>`).join("");
  $("#trk").innerHTML=items+items;
