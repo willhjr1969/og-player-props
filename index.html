@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OG Player Props</title>
-<meta name="claude:search" content="A black and gold player props app for over/under picks on tonight's NBA, NFL and NHL games. Browse real games and players with model lines, projections, probability curves and edges, build a parlay or straight bets on a gold-framed ticket with demo points, and play tickets out. Pulls live ESPN scores when hosted outside Claude and takes a free Odds API key for sportsbook lines. Similar to a premium sportsbook or pick'em app.">
+<meta name="claude:search" content="A black and gold player props app for over/under picks on tonight's NBA, NFL and NHL games. Browse real games and players with model lines, projections, probability curves and edges, build a parlay or straight bets on a gold-framed ticket with demo points, and play tickets out. Pulls live ESPN scores when hosted outside Claude has an Update button, and takes a free Odds API key for sportsbook lines. Similar to a premium sportsbook or pick'em app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,6 +35,10 @@ nav.top .in{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:w
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .pill.live .dot{background:#e2583f;box-shadow:0 0 0 0 rgba(226,88,63,.6);animation:pu 1.6s infinite}
 @keyframes pu{70%{box-shadow:0 0 0 8px rgba(226,88,63,0)}100%{box-shadow:0 0 0 0 rgba(226,88,63,0)}}
+.upd{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--gg);color:#1a1405;font-weight:800}
+.upd:disabled{opacity:.7;cursor:wait}
+.upd.spin svg{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .bal{border:1px solid var(--g3);background:linear-gradient(180deg,#1f1a0e,#14110a);border-radius:12px;padding:6px 14px;text-align:right;line-height:1.1}
 .bal small{display:block;font-size:12px;color:var(--mute)}
 .bal b{font:800 22px "Big Shoulders Display",sans-serif}
@@ -170,13 +174,14 @@ section.sec{padding:30px 0 4px}
 .msg{font-size:13px;color:var(--g2);min-height:20px;margin-top:6px}
 .card a{color:var(--g2)}
 footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);font-size:13px}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}nav.top{position:static}nav.top .in{min-height:56px;padding-block:8px}.pill{order:3;width:100%;justify-content:center}.fc{grid-template-columns:96px minmax(0,1fr)}.gc{flex-basis:240px}.hero h1{max-width:none}}
+@media(max-width:600px){.upd{padding:0 12px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}nav.top{position:static}nav.top .in{min-height:56px;padding-block:8px}.pill{order:3;width:100%;justify-content:center}.fc{grid-template-columns:96px minmax(0,1fr)}.gc{flex-basis:240px}.hero h1{max-width:none}}
 </style>
 </head>
 <body>
 <nav class="top" aria-label="Main">
  <div class="in">
   <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6a6"/><stop offset=".5" stop-color="#d9b44a"/><stop offset="1" stop-color="#a9821f"/></linearGradient></defs><path d="M20 2l15 6v11c0 9-6.5 16-15 19C11.5 35 5 28 5 19V8z" fill="#0d0b08" stroke="url(#lg0)" stroke-width="2"/><text x="20" y="25.5" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="15" fill="url(#lg0)">OG</text></svg><b>OG <span>Player Props</span></b></div>
+  <button class="upd" id="upd" aria-label="Update scores and lines"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="updt">Update</span></button>
   <span class="pill" id="feedpill"><i class="dot"></i><span id="feedtxt">Snapshot</span></span>
   <div class="bal"><small>Demo balance</small><b class="n gold" id="bal">10,000</b></div>
  </div>
@@ -466,6 +471,10 @@ document.addEventListener("click",async e=>{
   t.status=t.paid>0?"won":"lost";S.bal+=t.paid;render();rTickets(t.id);return}
  if(b.id=="reset"){Object.assign(S,{bal:10000,slip:[],tickets:[]});render();return}
  if(b.id=="sbgo"){$("#slip").scrollIntoView({behavior:"smooth"});return}
+ if(b.id=="upd"){b.disabled=true;b.classList.add("spin");$("#updt").textContent="Updating…";let m="";
+  try{await fetchLive();m="Updated";const k=(()=>{try{return localStorage.getItem("ogpp-oak")}catch(e){return""}})();if(k){try{$("#omsg").textContent=await loadBook(k)}catch(err){$("#omsg").textContent=err.message||"Couldn't reach The Odds API."}}}
+  catch(err){m=FEED=="live"?"Try again":"Live on hosted site"}
+  b.classList.remove("spin");b.disabled=false;$("#updt").textContent=m;setTimeout(()=>{$("#updt").textContent="Update"},4000);return}
  if(b.id=="rf"){try{await fetchLive();$("#omsg").textContent="ESPN data refreshed."}catch(err){$("#omsg").textContent="Couldn't reach ESPN just now."}return}
  if(b.id=="oload"){const k=$("#oak").value.trim();if(!k){$("#omsg").textContent="Paste your free key first.";return}
   try{localStorage.setItem("ogpp-oak",k)}catch(err){}$("#omsg").textContent="Loading sportsbook lines…";
