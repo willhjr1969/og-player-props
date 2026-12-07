@@ -448,7 +448,7 @@ const spTxt=g=>g.ml?`${g.fav} ${am(g.sp)}`:`${g.fav} -${g.sp}`;
 function rHero(){
  const open=PR.filter(p=>!p.lock),best=open.slice().sort((a,b)=>b.edge-a.edge)[0],live=GM.filter(g=>g.state=="in").length;
  const lgs=[...new Set(GM.map(g=>g.lg))];
- $("#hdate").textContent=new Date(GM[0]?.date||Date.now()).toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric"})+" · all times Central (CT)";
+ $("#hdate").textContent=new Date(FEED=="live"?Date.now():SNAP_AT).toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric"})+" · all times Central (CT)";
  $("#figs").innerHTML=[[GM.length,`games · ${live?live+" live now":lgs.join(", ")}`],[PR.length,"player lines"],[open.filter(p=>p.edge>=4).length,"OG picks open"],[best?"+"+best.edge.toFixed(1)+"%":"–",best?"best edge · "+best.name.split(" ").slice(-1)[0]:"best edge"] ].map(f=>`<div><b class="n gold">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
  const items=GM.map(g=>`<span class="ti">${badge(g.away,22,g.lg)}${esc(g.away)} ${g.state!="pre"?`<em class="n">${g.as}</em>`:""} <span style="color:var(--dim)">at</span> ${badge(g.home,22,g.lg)}${esc(g.home)} ${g.state!="pre"?`<em class="n">${g.hs}</em>`:""} <span class="${g.state=="in"?"lv":""}">${esc(gstat(g))}</span> <span style="color:var(--dim)">${esc(spTxt(g))} · O/U ${g.tot}</span></span>`).join("");
  $("#trk").innerHTML=items+items;
