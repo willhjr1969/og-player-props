@@ -624,7 +624,7 @@ async function loadBook(key){
      if(ov&&un){p.bookLine=+ov.point;p.bookOver=+ov.price;p.bookUnder=+un.price;n++}}}}}
  BOOK=n;rebuild();return `Loaded ${n} sportsbook lines from ${"DraftKings or the first book listed"}.${left?` ${left} credits left this month.`:""}`}
 
-/* ---------- shared sportsbook lines (refreshed by the site every 30 minutes; no key in the browser) ---------- */
+/* ---------- shared sportsbook lines (refreshed by the site every 2 hours; no key in the browser) ---------- */
 const PROPS_URL=()=>(window.Capacitor?.isNativePlatform?.()||location.protocol=="file:"||/claude/.test(location.hostname))?"https://willhjr1969.github.io/og-player-props/data/props.json":"../data/props.json";
 let SHARED=null;
 async function loadShared(){
