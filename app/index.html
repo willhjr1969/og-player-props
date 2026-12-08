@@ -626,7 +626,7 @@ async function loadBook(key){
  BOOK=n;rebuild();return `Loaded ${n} sportsbook lines from ${"DraftKings or the first book listed"}.${left?` ${left} credits left this month.`:""}`}
 
 /* ---------- membership prices (keep in step with SHOP on the storefront) ---------- */
-const SUB={weekly:"$7.99",monthly:"$24.99",store:"https://willhjr1969.github.io/og-player-props/#pricing"};
+const SUB={weekly:"$9.99",monthly:"$24.99",store:"https://willhjr1969.github.io/og-player-props/#pricing"};
 $("#mpw").textContent=SUB.weekly;$("#mpm").textContent=SUB.monthly;
 if(window.Capacitor?.isNativePlatform?.()||!/github\.io$/.test(location.hostname))$("#mgo").href=SUB.store;
 /* ---------- shared sportsbook lines (refreshed by the site every 2 hours; no key in the browser) ---------- */
