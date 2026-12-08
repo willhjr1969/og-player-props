@@ -624,6 +624,15 @@ async function loadBook(key){
      if(ov&&un){p.bookLine=+ov.point;p.bookOver=+ov.price;p.bookUnder=+un.price;n++}}}}}
  BOOK=n;rebuild();return `Loaded ${n} sportsbook lines from ${"DraftKings or the first book listed"}.${left?` ${left} credits left this month.`:""}`}
 
+/* ---------- shared sportsbook lines (refreshed by the site every 30 minutes; no key in the browser) ---------- */
+const PROPS_URL=()=>(window.Capacitor?.isNativePlatform?.()||location.protocol=="file:"||/claude/.test(location.hostname))?"https://willhjr1969.github.io/og-player-props/data/props.json":"../data/props.json";
+let SHARED=null;
+async function loadShared(){
+ const d=await fetch(PROPS_URL()+"?t="+Math.floor(Date.now()/12e4),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()});
+ if(!d||!Array.isArray(d.lines)||!d.lines.length)return 0;
+ const norm=x=>String(x).toLowerCase().replace(/[^a-z]/g,""),m=new Map(d.lines.map(l=>[l.lg+"|"+norm(l.name)+"|"+l.stat,l]));
+ let n=0;for(const p of PLAYERS_NOW){const l=m.get(p.lg+"|"+norm(p.name)+"|"+p.stat);if(l){p.bookLine=l.line;p.bookOver=l.over;p.bookUnder=l.under;p.bookName=l.book;n++}}
+ SHARED=d;BOOK=n;rebuild();return n}
 /* ---------- settle ---------- */
 const rnorm=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const rpois=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
@@ -742,7 +751,7 @@ document.addEventListener("click",async e=>{
  if(b.dataset.del){S.tickets=S.tickets.filter(t=>String(t.id)!=b.dataset.del);render();return}
  if(b.id=="sbgo"){$("#slip").scrollIntoView({behavior:"smooth"});return}
  if(b.id=="upd"){b.disabled=true;b.classList.add("spin");$("#updt").textContent="Updating…";let m="";
-  try{await fetchLive();m="Updated";const k=(()=>{try{return localStorage.getItem("ogpp-oak")}catch(e){return""}})();if(k){try{$("#omsg").textContent=await loadBook(k)}catch(err){$("#omsg").textContent=err.message||"Couldn't reach The Odds API."}}}
+  try{await fetchLive();m="Updated";await loadShared().catch(()=>{});const k=(()=>{try{return localStorage.getItem("ogpp-oak")}catch(e){return""}})();if(k){try{$("#omsg").textContent=await loadBook(k)}catch(err){$("#omsg").textContent=err.message||"Couldn't reach The Odds API."}}}
   catch(err){m=FEED=="live"?"Try again":"Live on hosted site"}
   b.classList.remove("spin");b.disabled=false;$("#updt").textContent=m;setTimeout(()=>{$("#updt").textContent="Update"},4000);return}
  if(b.id=="rf"){try{await fetchLive();$("#omsg").textContent="ESPN data refreshed."}catch(err){$("#omsg").textContent="Couldn't reach ESPN just now."}return}
@@ -757,7 +766,7 @@ $("#sort").addEventListener("change",e=>{S.sort=e.target.value;rBoard();save()})
 
 const start=d=>{if(d&&d.tickets)Object.assign(S,d);S.tickets=(S.tickets||[]).filter(t=>t.legs&&t.stake==null);$("#q").value=S.q;$("#sort").value=S.sort;try{$("#oak").value=localStorage.getItem("ogpp-oak")||""}catch(e){}
  scene();GM=GAMES;rebuild();gate();
- fetchLive().then(()=>setInterval(()=>fetchLive().catch(()=>{}),60000)).catch(()=>{})};
+ fetchLive().then(()=>{loadShared().catch(()=>{});setInterval(()=>fetchLive().then(()=>loadShared()).catch(()=>{}),60000)}).catch(()=>{})};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
