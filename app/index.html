@@ -205,8 +205,25 @@ body.gated{overflow:hidden}
 .plan .pr{font:800 40px/1 "Big Shoulders Display",sans-serif}
 .plan small{color:var(--mute);font-size:13px}
 .gact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gact[hidden]{display:none}
 .gact .btn{min-height:54px;padding:0 22px;font-size:16px}
-#gmsg{font-size:14px;color:var(--g2);min-height:20px}
+#gmsg{font-size:14px;color:var(--g2);min-height:20px;margin:0}
+#gmsg.err{color:#f08a74}
+.auth{max-width:440px;border-radius:20px;padding:2px;background:var(--gg)}
+.auth>form{background:#0f0d09;border-radius:18px;padding:22px;display:grid;gap:12px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:12px}
+.atabs button{border:0;background:none;border-radius:9px;min-height:44px;font-weight:800;color:var(--mute)}
+.atabs button.on{background:var(--s3);color:var(--g2)}
+.auth h2{margin:0;font-size:30px}
+.auth label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+.auth input{width:100%;height:50px;border:1px solid var(--line2);border-radius:12px;background:#0b0a07;padding:0 14px;font-size:16px;color:var(--ink)}
+.auth input:focus{border-color:var(--g)}
+.auth .btn{min-height:52px;font-size:16px;width:100%}
+.alinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.alinks button{border:0;background:none;padding:6px 0;color:var(--g2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.auth [hidden]{display:none!important}
+.acct{margin-top:8px;font-size:13px;color:var(--dim)}
+.acct button{border:0;background:none;padding:0;color:var(--mute);text-decoration:underline;font-size:13px}
 .gfine{font-size:12px;color:var(--dim);margin:0}
 .so{border:1px solid var(--line2);background:transparent;border-radius:12px;min-height:44px;padding:0 12px;font-weight:700;color:var(--mute);display:none}
 body.member .so{display:inline-block}
@@ -322,16 +339,24 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
   <div class="card"><h3 class="d">Play it right</h3><p>OG Player Props is a research and picks tool. It doesn't take bets or handle money. Place any wagers with a licensed sportsbook where it's legal for you.</p><p>If betting stops being fun, call 1-800-GAMBLER (1-800-426-2537) for free, confidential help. 21+ where sports betting is legal.</p></div>
  </section>
 </main>
-<footer><div class="in">OG Player Props · Data: ESPN public scoreboard, The Odds API (optional). Team colours are used for identification only. Not affiliated with any league or sportsbook.</div></footer>
+<footer><div class="in">OG Player Props · Data: ESPN public scoreboard, The Odds API (optional). Team colours are used for identification only. Not affiliated with any league or sportsbook.<div class="acct" id="acct" hidden></div></div></footer>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Members only"><div class="gin">
  <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 6v11c0 9-6.5 16-15 19C11.5 35 5 28 5 19V8z" fill="#0d0b08" stroke="url(#lg0)" stroke-width="2"/><text x="20" y="25.5" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="15" fill="url(#lg0)">OG</text></svg>
  <h1 class="d gold">Every line. Every edge. Every night.</h1>
  <p>OG Player Props members get the full board for the NBA, NFL, NHL and college games: model projections, edges, live scores, sportsbook lines and research on every player.</p>
+ <div class="auth"><form id="aform" novalidate>
+  <div class="atabs" id="atabs" role="tablist"><button type="button" role="tab" data-am="in" class="on">Sign in</button><button type="button" role="tab" data-am="up">Create account</button></div>
+  <h2 class="d gold" id="ah">Welcome back</h2>
+  <label id="aeml">Email<input id="aemail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+  <label id="apwl">Password<input id="apass" type="password" autocomplete="current-password" minlength="8" required></label>
+  <button class="btn" id="ago" type="submit">Sign in</button>
+  <p id="gmsg" role="status" aria-live="polite"></p>
+  <div class="alinks"><button type="button" id="aforgot">Forgot password?</button><button type="button" id="aback" hidden>Back to sign in</button></div>
+ </form></div>
  <div class="gfeat"><div><b>Model edges</b><span>Projection and win chance for every line, with OG picks flagged.</span></div><div><b>Player research</b><span>Last 10 games, hit rates, home and away splits.</span></div><div><b>Live board</b><span>Scores, spreads and totals refreshed every minute.</span></div><div><b>Sportsbook lines</b><span>Real book prices side by side with the model.</span></div></div>
  <div class="plans" id="plans"></div>
- <div class="gact"><a class="btn" id="gtrial" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Start 7-day free trial</a><button class="btn o" id="glogin">I'm a member · Sign in with Whop</button></div>
- <div id="gmsg" role="status"></div>
- <p class="gfine">Billing and cancellation are handled securely by Whop. Cancel any time before your trial ends and you won't be charged. For entertainment and information only. 21+. If betting stops being fun, call 1-800-GAMBLER.</p>
+ <div class="gact" id="gact"><a class="btn" id="gtrial" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">See plans and start your 7-day free trial</a></div>
+ <p class="gfine">Cancel any time before your trial ends and you won't be charged. For entertainment and information only. 21+. If betting stops being fun, call 1-800-GAMBLER.</p>
 </div></div>
 <div class="ov" id="ov" aria-hidden="true"><div class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Player research"></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><button data-tab="board" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg>Board</button><button data-tab="fh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Top edges</button><button data-tab="gh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Games</button><button data-tab="slip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>My picks<span class="bd" id="tbd" hidden></span></button></nav>
@@ -656,37 +681,74 @@ function setOffline(off){$("#offl").classList.toggle("show",off)}
 window.addEventListener("offline",()=>setOffline(true));window.addEventListener("online",()=>{setOffline(false);fetchLive().catch(()=>{})});
 if(!NATIVE&&"serviceWorker" in navigator&&location.protocol=="https:"&&!/claude/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-/* ---------- members gate (Whop) ---------- */
-// Fill these in to turn the paywall on. All four are public values: never put a client secret or API key here.
-const WHOP={clientId:"",productId:"",checkout:"",weekly:"",monthly:""};
-const GATE_ON=!!(WHOP.clientId&&WHOP.productId)&&!/claude|localhost/.test(location.hostname);
-const RURI=location.origin+location.pathname,WK="ogpp-whop";
-const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+/* ---------- members gate (Supabase sign-in) ---------- */
+// Fill these in to turn on member login. Both values are PUBLIC (Supabase calls the key "anon" or "publishable"). Never put the service_role / secret key here.
+const AUTH={
+ url:"",        // Supabase > Project Settings > API > Project URL, e.g. https://abcd1234.supabase.co
+ anonKey:"",    // Supabase > Project Settings > API > anon public key
+ site:"",       // Your live app address, e.g. https://yourname.github.io/og-player-props/app/ (email links come back here)
+ requirePlan:false // Turn on once Stripe is connected: then only members with an active plan or trial get in
+};
+const GATE_ON=!!(AUTH.url&&AUTH.anonKey)&&!/claude/.test(location.hostname);
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-async function wLogin(){const v=b64u(crypto.getRandomValues(new Uint8Array(32)).buffer),ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v))),st=b64u(crypto.getRandomValues(new Uint8Array(16)).buffer);
- try{sessionStorage.setItem("ogpp-pkce",JSON.stringify({v,st}))}catch(e){}
- location.href="https://api.whop.com/oauth/authorize?"+new URLSearchParams({response_type:"code",client_id:WHOP.clientId,redirect_uri:RURI,scope:"openid profile email",state:st,nonce:st,code_challenge:ch,code_challenge_method:"S256"})}
-async function wToken(body){const r=await fetch("https://api.whop.com/oauth/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({client_id:WHOP.clientId,...body})});if(!r.ok)throw new Error("Whop sign-in didn't go through. Try again.");const t=await r.json();const a={at:t.access_token,rt:t.refresh_token||body.refresh_token,exp:Date.now()+(+t.expires_in||3600)*1000};ls.set(WK,a);return a}
-async function wAccess(){let a=ls.get(WK);if(!a)return false;
- if(Date.now()>a.exp-6e4){try{a=await wToken({grant_type:"refresh_token",refresh_token:a.rt})}catch(e){ls.set(WK,null);return false}}
- const h={Authorization:"Bearer "+a.at},u=await fetch("https://api.whop.com/oauth/userinfo",{headers:h}).then(r=>r.ok?r.json():null);if(!u?.sub)return false;
- const x=await fetch(`https://api.whop.com/api/v1/users/${encodeURIComponent(u.sub)}/access/${encodeURIComponent(WHOP.productId)}`,{headers:h}).then(r=>r.ok?r.json():null);
- return !!x?.has_access}
-function gateUI(){const pl=[["Weekly",WHOP.weekly,"per week after your free week"],["Monthly",WHOP.monthly,"per month after your free week · best value"]];
- $("#plans").innerHTML=pl.map(([n,pr,sub],i)=>`<div class="plan${i?" best":""}"><div><h3 class="d">${n}</h3><div class="pr n gold">${pr?esc(pr):"7 days free"}</div><small>${pr?esc(sub):"then billed "+n.toLowerCase()+" through Whop"}</small></div></div>`).join("");
- $("#gtrial").href=WHOP.checkout||"https://whop.com/"}
+const BACK=AUTH.site||(/^https?:/.test(location.protocol)?location.origin+location.pathname:"");
+let SB=null,AM="in";
+const SBJS="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+const sbReady=()=>new Promise((ok,no)=>{if(!window.supabase&&!document.querySelector(`script[src="${SBJS}"]`)){const sc=document.createElement("script");sc.src=SBJS;document.head.appendChild(sc)}let n=0;const t=setInterval(()=>{if(window.supabase?.createClient){clearInterval(t);ok()}else if(++n>100){clearInterval(t);no(new Error("Couldn't load sign-in. Check your connection and try again."))}},100)});
+const gmsg=(t,err)=>{const m=$("#gmsg");m.textContent=t||"";m.classList.toggle("err",!!err)};
+const nice=e=>{const t=String(e?.message||e||"");
+ if(/invalid login/i.test(t))return"That email and password don't match. Try again or reset your password.";
+ if(/not confirmed/i.test(t))return"Check your email and tap the confirm link first, then sign in.";
+ if(/already registered|already exists/i.test(t))return"There's already an account with that email. Sign in instead.";
+ if(/rate limit|too many/i.test(t))return"Too many tries. Wait a minute and try again.";
+ if(/password/i.test(t)&&/least|short|weak/i.test(t))return"Use a password with at least 8 characters.";
+ if(/fetch|network/i.test(t))return"Couldn't reach the sign-in service. Check your connection.";
+ return t||"Something went wrong. Try again."};
+function authMode(m){AM=m;const f={in:["Welcome back","Sign in","current-password"],up:["Create your account","Create account","new-password"],reset:["Reset your password","Email me a reset link",""],newpw:["Choose a new password","Save new password","new-password"]}[m];
+ $("#ah").textContent=f[0];$("#ago").textContent=f[1];$("#apass").autocomplete=f[2]||"off";
+ $("#aeml").hidden=m=="newpw";$("#apwl").hidden=m=="reset";$("#atabs").hidden=m=="reset"||m=="newpw";
+ $("#aforgot").hidden=m!="in";$("#aback").hidden=m=="in"||m=="up";
+ $("#apwl").firstChild.nodeValue=m=="newpw"?"New password":"Password";
+ document.querySelectorAll("#atabs button").forEach(b=>{b.classList.toggle("on",b.dataset.am==m);b.setAttribute("aria-selected",b.dataset.am==m)});gmsg("")}
+async function hasPlan(user){if(!AUTH.requirePlan)return true;
+ const {data,error}=await SB.from("members").select("status,trial_ends_at,current_period_end").eq("id",user.id).maybeSingle();
+ if(error||!data)return false;const now=Date.now();
+ return["active","trialing"].includes(data.status)&&(!data.current_period_end||new Date(data.current_period_end)>now)||(data.trial_ends_at&&new Date(data.trial_ends_at)>now)}
+function unlock(user){document.body.classList.remove("gated");document.body.classList.add("member");const a=$("#acct");a.hidden=false;
+ a.innerHTML=`Signed in as ${esc(user.email||"member")} · <button type="button" id="adel">Delete account</button>`}
+function lock(msg,err){document.body.classList.add("gated");document.body.classList.remove("member");$("#acct").hidden=true;if(AM=="newpw")authMode("in");gmsg(msg,err)}
+async function check(session){if(!session?.user)return lock("");
+ if(await hasPlan(session.user))return unlock(session.user);
+ lock("You're signed in, but there's no active plan on this account yet. Start your free trial to unlock the board.")}
+function gateUI(){const pl=[["Weekly","per week after your free week"],["Monthly","per month after your free week · best value"]];
+ $("#plans").innerHTML=AUTH.requirePlan?pl.map(([n,sub],i)=>`<div class="plan${i?" best":""}"><div><h3 class="d">${n}</h3><div class="pr n gold">7 days free</div><small>${sub}</small></div></div>`).join(""):"";
+ const shop=AUTH.site?AUTH.site.replace(/app\/?$/,"")+"#pricing":"../#pricing";
+ $("#gtrial").href=shop;$("#gact").hidden=NATIVE||!AUTH.requirePlan}
 async function gate(){
  if(!GATE_ON)return;
- gateUI();document.body.classList.add("gated");const m=$("#gmsg");
- const q=new URLSearchParams(location.search);
+ gateUI();document.body.classList.add("gated");authMode("in");
+ try{await sbReady();
+  SB=SB||window.supabase.createClient(AUTH.url,AUTH.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
+  SB.auth.onAuthStateChange((ev,session)=>{
+   if(ev=="PASSWORD_RECOVERY"){document.body.classList.add("gated");authMode("newpw");gmsg("Enter a new password for your account.");return}
+   if(ev=="SIGNED_OUT"){lock("");return}
+   if((ev=="SIGNED_IN"||ev=="INITIAL_SESSION")&&AM!="newpw")setTimeout(()=>check(session),0)});
+  if(/error_description=/.test(location.hash)){const h=new URLSearchParams(location.hash.slice(1));history.replaceState(null,"",location.pathname);gmsg(/expired/i.test(h.get("error_description"))?"That email link expired. Request a new one.":h.get("error_description"),true)}
+ }catch(err){gmsg(nice(err),true)}}
+async function authSubmit(){
+ const email=$("#aemail").value.trim(),pw=$("#apass").value,go=$("#ago");
+ if(AM!="newpw"&&!/^\S+@\S+\.\S+$/.test(email))return gmsg("Enter the email you signed up with.",true);
+ if(AM!="reset"&&pw.length<8)return gmsg("Use a password with at least 8 characters.",true);
+ if(!SB)return gmsg("Sign-in is still loading. Try again in a moment.",true);
+ go.disabled=true;const was=go.textContent;go.textContent="One moment…";gmsg("");
  try{
-  if(q.get("code")){m.textContent="Signing you in…";const pk=JSON.parse(sessionStorage.getItem("ogpp-pkce")||"{}");history.replaceState(null,"",RURI+location.hash);
-   if(!pk.st||pk.st!==q.get("state"))throw new Error("That sign-in link expired. Tap Sign in again.");await wToken({grant_type:"authorization_code",code:q.get("code"),redirect_uri:RURI,code_verifier:pk.v})}
-  else if(q.get("error")){history.replaceState(null,"",RURI+location.hash);throw new Error("Sign-in was cancelled.")}
-  if(ls.get(WK)){m.textContent="Checking your membership…";if(await wAccess()){document.body.classList.remove("gated");document.body.classList.add("member");m.textContent="";return}
-   m.textContent="You're signed in, but there's no active membership on this account. Start your free trial to unlock the board."}
-  else m.textContent="";
- }catch(err){m.textContent=err.message||"Couldn't reach Whop. Try again."}}
+  if(AM=="in"){const {error}=await SB.auth.signInWithPassword({email,password:pw});if(error)throw error}
+  else if(AM=="up"){const {data,error}=await SB.auth.signUp({email,password:pw,options:{emailRedirectTo:BACK||undefined}});if(error)throw error;
+   if(data.user&&!data.session){if(data.user.identities?.length===0)throw new Error("already registered");authMode("in");$("#aemail").value=email;gmsg("Almost there. We emailed a confirm link to "+email+". Tap it, then sign in here.")}}
+  else if(AM=="reset"){const {error}=await SB.auth.resetPasswordForEmail(email,{redirectTo:BACK||undefined});if(error)throw error;gmsg("If there's an account for "+email+", a reset link is on its way. Open it on this device.")}
+  else if(AM=="newpw"){const {data,error}=await SB.auth.updateUser({password:pw});if(error)throw error;history.replaceState(null,"",location.pathname);AM="in";$("#apass").value="";await check({user:data.user})}
+ }catch(err){gmsg(nice(err),true)}finally{go.disabled=false;if(go.textContent=="One moment…")go.textContent=was}}
+$("#aform").addEventListener("submit",e=>{e.preventDefault();authSubmit()});
 
 /* ---------- research ---------- */
 const LOGS={},LOGERR={};let RES=null;
@@ -734,8 +796,12 @@ $("#ov").addEventListener("click",e=>{if(e.target.id=="ov")closeRes()});
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.res){openRes(b.dataset.res);return}
- if(b.id=="glogin"){$("#gmsg").textContent="Opening Whop…";wLogin().catch(()=>{$("#gmsg").textContent="Couldn't start sign-in in this browser."});return}
- if(b.id=="so"){ls.set(WK,null);document.body.classList.remove("member");gate();return}
+ if(b.dataset.am){authMode(b.dataset.am);return}
+ if(b.id=="aforgot"){authMode("reset");return}
+ if(b.id=="aback"){authMode("in");return}
+ if(b.id=="so"){if(SB)await SB.auth.signOut();else lock("");return}
+ if(b.id=="adel"){if(!SB||!confirm("Delete your OG Player Props account? This can't be undone. Cancel any subscription in your billing email first."))return;
+  const {error}=await SB.rpc("delete_my_account");if(error){alert("Couldn't delete the account: "+nice(error));return}await SB.auth.signOut();lock("Your account was deleted.");return}
  if(b.id=="cls"){closeRes();return}
  if(b.dataset.tab){document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));const t=b.dataset.tab=="board"?$("#board").closest("section"):$("#"+b.dataset.tab);t?.scrollIntoView({behavior:"smooth",block:"start"});return}
  if(b.dataset.rem){const g=GM.find(x=>gkey(x)==b.dataset.rem);if(!g)return;b.disabled=true;try{b.textContent=await remind(g)}catch(err){b.textContent="Couldn't set reminder"}b.disabled=false;setTimeout(()=>rRail(),2500);return}
