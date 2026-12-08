@@ -1,0 +1,33 @@
+# Cloud build for the iPhone app (no Mac needed). Set up once at codemagic.io:
+# 1. Connect this GitHub repo.  2. Team settings > Integrations > App Store Connect: add an API key named "OG Props ASC".
+# 3. Start the "iOS release" workflow. The build uploads to TestFlight in App Store Connect.
+workflows:
+  ios-release:
+    name: iOS release
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: OG Props ASC
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.ogplayerprops.app
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Install packages
+        script: cd mobile && npm ci
+      - name: Copy the app into the iOS project
+        script: cd mobile && npm run build && npx cap sync ios
+      - name: Set build number
+        script: cd mobile/ios/App && agvtool new-version -all $((BUILD_NUMBER + 1))
+      - name: Set up signing
+        script: xcode-project use-profiles --project mobile/ios/App/App.xcodeproj
+      - name: Build the app file
+        script: xcode-project build-ipa --project mobile/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

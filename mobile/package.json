@@ -1,0 +1,23 @@
+{
+  "name": "og-player-props-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "iPhone app wrapper for OG Player Props",
+  "scripts": {
+    "build": "rm -rf www && mkdir -p www && cp ../app/index.html www/index.html",
+    "sync": "npm run build && npx cap sync ios",
+    "assets": "npx @capacitor/assets generate --ios --iconBackgroundColor '#0a0907' --splashBackgroundColor '#080705'"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/haptics": "*",
+    "@capacitor/share": "*",
+    "@capacitor/local-notifications": "*",
+    "@capacitor/splash-screen": "*",
+    "@capacitor/status-bar": "*"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}

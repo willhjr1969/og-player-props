@@ -1,0 +1,13 @@
+{
+  "appId": "com.ogplayerprops.app",
+  "appName": "OG Player Props",
+  "webDir": "www",
+  "backgroundColor": "#0a0907",
+  "ios": { "contentInset": "never", "backgroundColor": "#0a0907" },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#080705", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "overlaysWebView": true },
+    "LocalNotifications": { "iconColor": "#d4af37" }
+  }
+}
