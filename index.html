@@ -201,7 +201,7 @@ footer a{color:var(--mute)}
 <script>
 {
 // Paste your Stripe Payment Links and prices here. Links look like https://buy.stripe.com/...
-const SHOP={weekly:{price:"",link:""},monthly:{price:"",link:""}};
+const SHOP={weekly:{price:"$9.99",link:""},monthly:{price:"$29.99",link:""}};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const icon=p=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#1d180c" stroke="#9c7a1e"/>${p}</svg>`;
