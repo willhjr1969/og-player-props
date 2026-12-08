@@ -319,6 +319,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--dim);fon
  <section class="info" aria-label="About the data">
   <div class="card"><h3 class="d">How the lines work</h3><ul><li>Players and season averages come from ESPN's free public feed.</li><li>Each line is set at the player's season average, the way books open a number. Prices follow from that average.</li><li>The projection then adjusts for tonight: the team's implied score from the spread and total, game script, and blowout risk.</li><li>Edge is the model's win chance minus the price's no-vig chance. Four points or more earns the OG pick tag.</li></ul></div>
   <div class="card"><h3 class="d">Live feed</h3><p id="feedinfo"></p><label for="oak" style="font-size:13px;font-weight:700;color:var(--mute)">The Odds API key (free plan, 500 credits a month)</label><input id="oak" type="password" autocomplete="off" placeholder="Paste your free key"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="oload">Load sportsbook lines</button><button class="btn o" id="rf">Refresh ESPN now</button></div><div class="msg" id="omsg" role="status"></div><p style="margin:6px 0 0">Get a free key at <a href="https://the-odds-api.com/" target="_blank" rel="noopener">the-odds-api.com</a>. It stays in this browser only.</p></div>
+  <div class="card" id="memb"><h3 class="d">Membership</h3><p>7 days free, then pick a plan. Cancel any time.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0"><div style="border:1px solid var(--line2);border-radius:12px;padding:10px 12px"><span style="font-size:12px;color:var(--mute);font-weight:700">Weekly</span><b class="d gold n" style="display:block;font-size:32px" id="mpw"></b><span style="font-size:12px;color:var(--mute)">per week</span></div><div style="border:1px solid var(--g3);border-radius:12px;padding:10px 12px"><span style="font-size:12px;color:var(--g2);font-weight:700">Monthly · best value</span><b class="d gold n" style="display:block;font-size:32px" id="mpm"></b><span style="font-size:12px;color:var(--mute)">per month</span></div></div><a class="btn" id="mgo" href="../#pricing" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:#1a1405">See plans</a></div>
   <div class="card"><h3 class="d">Play it right</h3><p>OG Player Props is a research and picks tool. It doesn't take bets or handle money. Place any wagers with a licensed sportsbook where it's legal for you.</p><p>If betting stops being fun, call 1-800-GAMBLER (1-800-426-2537) for free, confidential help. 21+ where sports betting is legal.</p></div>
  </section>
 </main>
@@ -624,6 +625,10 @@ async function loadBook(key){
      if(ov&&un){p.bookLine=+ov.point;p.bookOver=+ov.price;p.bookUnder=+un.price;n++}}}}}
  BOOK=n;rebuild();return `Loaded ${n} sportsbook lines from ${"DraftKings or the first book listed"}.${left?` ${left} credits left this month.`:""}`}
 
+/* ---------- membership prices (keep in step with SHOP on the storefront) ---------- */
+const SUB={weekly:"$9.99",monthly:"$29.99",store:"https://willhjr1969.github.io/og-player-props/#pricing"};
+$("#mpw").textContent=SUB.weekly;$("#mpm").textContent=SUB.monthly;
+if(window.Capacitor?.isNativePlatform?.()||!/github\.io$/.test(location.hostname))$("#mgo").href=SUB.store;
 /* ---------- shared sportsbook lines (refreshed by the site every 2 hours; no key in the browser) ---------- */
 const PROPS_URL=()=>(window.Capacitor?.isNativePlatform?.()||location.protocol=="file:"||/claude/.test(location.hostname))?"https://willhjr1969.github.io/og-player-props/data/props.json":"../data/props.json";
 let SHARED=null;
